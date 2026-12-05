@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: learn-quran-for-children
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: ./web
+    headers:
+      - path: /sw.js
+        name: Cache-Control
+        value: no-cache
+      - path: /index.html
+        name: Cache-Control
+        value: no-cache

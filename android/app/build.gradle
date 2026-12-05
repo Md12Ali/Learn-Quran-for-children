@@ -1,0 +1,53 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Copy the web app (../web) into the APK's assets before every build,
+// so the Android app and the Render website always share the same code.
+tasks.register('copyWebApp', Copy) {
+    from "$rootDir/../web"
+    into "$projectDir/src/main/assets/www"
+    exclude 'sw.js'
+}
+preBuild.dependsOn copyWebApp
+
+android {
+    namespace 'com.md12ali.quranquest'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.md12ali.quranquest'
+        minSdk 24
+        targetSdk 34
+        versionCode Integer.parseInt(System.getenv('VERSION_CODE') ?: '1')
+        versionName "1.0." + (System.getenv('VERSION_CODE') ?: '1')
+    }
+
+    // A fixed key so each new APK installs as an update over the old one.
+    // For a Google Play upload, create your own private release key instead.
+    signingConfigs {
+        sideload {
+            storeFile file('sideload.keystore')
+            storePassword 'android'
+            keyAlias 'androiddebugkey'
+            keyPassword 'android'
+        }
+    }
+
+    buildTypes {
+        debug { signingConfig signingConfigs.sideload }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.sideload
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.11.0'
+}

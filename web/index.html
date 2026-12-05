@@ -1,0 +1,1689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ff7a45">
+<title>Quran &amp; Arabic Quest</title>
+<meta name="description" content="A fun, self-guided way for children to learn Arabic letters, words, Tajweed and all 114 Surahs.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;700&family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* ---------- Theme tokens ---------- */
+:root{
+  --bg:#fff6e9; --bg2:#ffe9cc; --card:#ffffff; --ink:#2b2340; --muted:#6d6588;
+  --line:#f0e2cf; --pri:#ff7a45; --pri-ink:#fff; --sun:#ffb703; --ok:#22a86a; --okbg:#e3f8ee;
+  --try:#e08a00; --trybg:#fff3dc; --blue:#3a86ff; --purple:#8338ec; --pink:#ff4f8b; --teal:#14b8a6;
+  --hl:#e63946; --shadow:0 5px 0 rgba(60,40,10,.10); --radius:20px;
+  --ar:'Amiri','Scheherazade New','Noto Naskh Arabic','Traditional Arabic',serif;
+  --ui:'Baloo 2','Nunito','Segoe UI',system-ui,sans-serif;
+}
+body.night{
+  --bg:#12142a; --bg2:#1b1e3b; --card:#1f2346; --ink:#eceaff; --muted:#a8a5cc; --line:#2e3363;
+  --pri:#ff8f5e; --okbg:#173b31; --trybg:#3b2e14; --hl:#ff7b86; --shadow:0 5px 0 rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font-family:var(--ui);background:radial-gradient(circle at 10% 0%,var(--bg2),var(--bg) 55%);background-attachment:fixed;color:var(--ink);min-height:100vh;font-size:17px;line-height:1.45;transition:background .3s,color .3s}
+button{font-family:inherit;font-size:1rem;color:inherit;cursor:pointer;border:0;background:none}
+input,select{font-family:inherit;font-size:1rem}
+.ar{font-family:var(--ar);direction:rtl;unicode-bidi:isolate;line-height:1.9}
+.hidden{display:none!important}
+a.btn,a.island,a.scard,a.brand,a.chip{text-decoration:none;color:inherit}
+.ayah.blur.peek .txt{filter:none}
+.muted{color:var(--muted)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 14px 90px}
+
+/* ---------- Top bar ---------- */
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:2px solid var(--line)}
+.topbar .in{max-width:1040px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:8px 14px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.1rem;margin-right:auto;white-space:nowrap}
+.brand .logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--pri),var(--sun));display:grid;place-items:center;font-size:1.3rem;box-shadow:var(--shadow)}
+.chip{display:inline-flex;align-items:center;gap:5px;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:4px 11px;font-weight:700;min-height:40px}
+.iconbtn{width:44px;height:44px;border-radius:14px;background:var(--card);border:2px solid var(--line);display:grid;place-items:center;font-size:1.2rem}
+.iconbtn:active,.btn:active,.tile:active,.opt:active{transform:translateY(2px)}
+@media (max-width:560px){.brand span,.pname{display:none}.chip{padding:4px 8px}}
+.hero a.btn:not(.pri):not(.sun){color:var(--ink)}
+.ctrl{position:sticky;top:64px;z-index:5}
+@media (max-width:700px){.ctrl{position:static}}
+
+/* ---------- Buttons & cards ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:52px;padding:10px 20px;border-radius:18px;font-weight:800;background:var(--card);border:2px solid var(--line);box-shadow:var(--shadow);transition:transform .08s}
+.btn.pri{background:var(--pri);color:var(--pri-ink);border-color:transparent}
+.btn.sun{background:var(--sun);color:#3a2600;border-color:transparent}
+.btn.blue{background:var(--blue);color:#fff;border-color:transparent}
+.btn.ok{background:var(--ok);color:#fff;border-color:transparent}
+.btn.sm{min-height:42px;padding:6px 14px;font-size:.95rem;border-radius:14px}
+.btn.on{outline:3px solid var(--pri);outline-offset:1px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.center{text-align:center;justify-content:center}
+.card{background:var(--card);border:2px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);margin:14px 0}
+h1,h2,h3{line-height:1.2;margin:.3em 0}
+h1{font-size:1.7rem} h2{font-size:1.35rem} h3{font-size:1.12rem}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.82rem;font-weight:800;background:var(--bg2)}
+.bar{height:12px;border-radius:999px;background:var(--bg2);overflow:hidden}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--ok),#7bdc9f);border-radius:999px;transition:width .5s}
+
+/* ---------- Hero & roadmap ---------- */
+.hero{background:linear-gradient(135deg,var(--pri),var(--sun));color:#2b1500;border:0;position:relative;overflow:hidden}
+.hero h1{color:#2b1500}
+.hero .btn{box-shadow:0 5px 0 rgba(0,0,0,.15)}
+.hero:after{content:"✦ ✧ ✦";position:absolute;right:16px;top:8px;font-size:1.4rem;opacity:.5}
+.road{position:relative;margin-top:10px}
+.road:before{content:"";position:absolute;left:50%;top:30px;bottom:30px;border-left:5px dashed var(--line);transform:translateX(-50%)}
+.island{position:relative;width:min(470px,92%);display:flex;gap:14px;align-items:center;text-align:left;padding:16px;border-radius:26px;background:var(--card);border:3px solid var(--line);box-shadow:var(--shadow);margin:16px 0}
+.island:nth-child(odd){margin-left:0} .island:nth-child(even){margin-left:auto}
+.island .num{flex:0 0 66px;height:66px;border-radius:22px;display:grid;place-items:center;font-size:2rem;color:#fff;box-shadow:inset 0 -5px 0 rgba(0,0,0,.15)}
+.island .t{font-weight:800;font-size:1.08rem}
+.island .s{font-size:.9rem;color:var(--muted)}
+.island .here{position:absolute;top:-12px;right:14px;background:var(--pri);color:#fff;font-size:.78rem;font-weight:800;padding:2px 10px;border-radius:999px}
+.island .rec{position:absolute;top:-12px;left:14px;background:var(--blue);color:#fff;font-size:.78rem;font-weight:800;padding:2px 10px;border-radius:999px}
+
+/* ---------- Level page ---------- */
+.lvhead{display:flex;gap:14px;align-items:center;color:#fff;border:0}
+.lvhead .big{font-size:2.6rem}
+.lvhead h1{color:#fff}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none}
+.tabs a{flex:0 0 auto;text-decoration:none;color:var(--ink);font-weight:800;padding:10px 18px;border-radius:999px;background:var(--card);border:2px solid var(--line)}
+.tabs a.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.missions{list-style:none;padding:0;margin:8px 0 0}
+.missions li{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:.95rem}
+.missions li .bar{flex:1;max-width:160px}
+
+/* ---------- Grids & tiles ---------- */
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(76px,1fr))}
+.grid.wide{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.grid.cards{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.tile{position:relative;background:var(--card);border:2px solid var(--line);border-radius:18px;min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:var(--shadow);padding:6px}
+.tile .ar{font-size:2.1rem;line-height:1.3}
+.tile small{font-size:.75rem;color:var(--muted);font-weight:700}
+.tile.sel{border-color:var(--pri);background:color-mix(in srgb,var(--pri) 12%,var(--card))}
+.tile .tick{position:absolute;top:3px;right:6px;font-size:.8rem}
+.letter-hero{font-size:7rem;line-height:1.25;text-align:center}
+.forms{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;direction:rtl}
+.forms .tile .ar{font-size:2.5rem}
+.example{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.example .emo{font-size:2.6rem}
+.example .ar{font-size:2.2rem}
+
+/* ---------- Quiz ---------- */
+.qbox{text-align:center}
+.qprompt{font-size:1.2rem;font-weight:800;margin:4px 0 6px}
+.qar{font-size:3.4rem;line-height:1.6;margin:4px 0}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
+.opt{min-height:78px;border-radius:20px;background:var(--card);border:3px solid var(--line);box-shadow:var(--shadow);font-weight:800;font-size:1.1rem;padding:8px}
+.opt .ar{font-size:2.1rem;line-height:1.5}
+.opt.good{background:var(--okbg);border-color:var(--ok)}
+.opt.nope{background:var(--trybg);border-color:var(--try);animation:wobble .4s}
+.feedback{min-height:32px;margin-top:12px;font-weight:800;border-radius:14px;padding:6px 10px}
+.feedback.good{background:var(--okbg);color:var(--ok)}
+.feedback.try{background:var(--trybg);color:var(--try)}
+@keyframes wobble{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.15)}100%{transform:scale(1)}}
+.popin{animation:pop .35s}
+
+/* ---------- Builders ---------- */
+.slots{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;direction:rtl;min-height:84px;padding:10px;border:3px dashed var(--line);border-radius:20px;margin:10px 0}
+.built{font-size:3.6rem;text-align:center;min-height:100px;line-height:1.7}
+.chipword{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:6px 14px;box-shadow:var(--shadow);text-align:center;min-width:70px}
+.chipword .ar{font-size:1.9rem;line-height:1.6}
+.chipword .tr{font-size:.85rem;color:var(--muted);font-style:italic}
+.chipword .en{font-size:.85rem;font-weight:700}
+.chipword.used{opacity:.25;pointer-events:none}
+
+/* ---------- Vowel catcher bubbles ---------- */
+.pond{position:relative;height:340px;border-radius:24px;overflow:hidden;background:linear-gradient(180deg,#bde0fe,#a2d2ff 60%,#8ecae6);border:3px solid var(--line)}
+body.night .pond{background:linear-gradient(180deg,#203a6b,#1b2f58 60%,#152447)}
+.bubble{position:absolute;bottom:-90px;width:86px;height:86px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,rgba(255,255,255,.55) 40%,rgba(255,255,255,.25));border:3px solid rgba(255,255,255,.9);display:grid;place-items:center;color:#1d2b53;animation:rise linear infinite}
+.bubble .ar{font-size:2.3rem;line-height:1}
+.bubble.popped{animation:burst .35s forwards}
+@keyframes rise{from{transform:translateY(0)}to{transform:translateY(-460px)}}
+@keyframes burst{to{transform:scale(1.8);opacity:0}}
+
+/* ---------- Tajweed ---------- */
+.tj{color:var(--hl);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:10px}
+.exrow{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap;padding:10px;border-radius:16px;background:var(--bg2);margin:8px 0}
+.exrow .ar{font-size:2rem}
+
+/* ---------- Surah reader ---------- */
+.ayah{padding:14px;border-radius:18px;border:2px solid var(--line);background:var(--card);margin:10px 0;transition:background .2s}
+.ayah.now{background:color-mix(in srgb,var(--sun) 25%,var(--card));border-color:var(--sun)}
+.ayah .txt{font-size:2rem;line-height:2.2;text-align:right}
+.ayah .tr{font-style:italic;color:var(--muted);margin-top:4px}
+.ayah .en{margin-top:4px}
+.ayah .no{display:inline-grid;place-items:center;min-width:34px;height:34px;border-radius:50%;background:var(--bg2);font-weight:800;font-size:.85rem}
+.ayah.blur .txt{filter:blur(9px);cursor:pointer}
+.bism{font-size:2.1rem;text-align:center}
+.scard{display:flex;gap:12px;align-items:center;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px;box-shadow:var(--shadow);width:100%}
+.scard .sn{flex:0 0 46px;height:46px;border-radius:14px;background:var(--bg2);display:grid;place-items:center;font-weight:800}
+.scard .ar{font-size:1.6rem;margin-left:auto}
+.filters{display:grid;grid-template-columns:2fr repeat(4,1fr);gap:8px}
+.filters input,.filters select{min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:6px 10px}
+@media (max-width:640px){.filters{grid-template-columns:1fr 1fr}.filters input{grid-column:1/-1}}
+
+/* ---------- Flashcards ---------- */
+.flash{perspective:1000px;height:250px;max-width:420px;margin:10px auto;cursor:pointer}
+.flash .inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flash.flip .inner{transform:rotateY(180deg)}
+.flash .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--card);border:3px solid var(--line);box-shadow:var(--shadow);padding:16px;text-align:center}
+.flash .back{transform:rotateY(180deg);background:linear-gradient(135deg,var(--teal),var(--blue));color:#fff;border:0}
+.flash .ar{font-size:3.6rem}
+
+/* ---------- Modal, toast, confetti ---------- */
+.overlay{position:fixed;inset:0;background:rgba(10,8,30,.55);display:grid;place-items:center;z-index:50;padding:16px}
+.modal{background:var(--card);border-radius:26px;max-width:480px;width:100%;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.35);max-height:90vh;overflow:auto;text-align:center}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:16px;font-weight:700;z-index:60;max-width:92vw;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.confetti{position:fixed;top:-40px;z-index:70;font-size:1.6rem;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.avatars{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.avatars button{font-size:1.9rem;width:56px;height:56px;border-radius:16px;border:3px solid var(--line);background:var(--card)}
+.avatars button.on{border-color:var(--pri);background:var(--bg2)}
+.field{display:block;text-align:left;margin:12px 0;font-weight:800}
+.field input,.field select{display:block;width:100%;margin-top:6px;min-height:50px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:8px 12px}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:2px dashed var(--line);font-weight:700}
+.switch:last-child{border-bottom:0}
+.seg{display:inline-flex;border:2px solid var(--line);border-radius:14px;overflow:hidden}
+.seg button{padding:8px 14px;font-weight:800;min-height:44px;background:var(--card)}
+.seg button.on{background:var(--pri);color:#fff}
+.badge{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px;text-align:center}
+.badge .e{font-size:2.6rem}
+.badge.locked{opacity:.4;filter:grayscale(1)}
+.listen{font-size:1.2rem}
+.mic-ring{width:110px;height:110px;margin:14px auto;border-radius:50%;display:grid;place-items:center;font-size:3rem;background:var(--pink);color:#fff;animation:pulse 1.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,79,139,.6)}100%{box-shadow:0 0 0 26px rgba(255,79,139,0)}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="in" id="topbar"></div></header>
+<main class="wrap" id="app"></main>
+<script>
+"use strict";
+/* =====================================================================
+   DATA LAYER — built-in offline content (letters, vowels, words,
+   sentences, Tajweed, vocabulary, Surah index, starter Surah text)
+   ===================================================================== */
+
+const LEVELS = [
+  { n: 1, icon: "🏝️", title: "Alphabet Island", sub: "All 28 letters and their shapes", color: "#ff7a45" },
+  { n: 2, icon: "🌊", title: "Vowel Valley", sub: "Harakat, Sukoon, Shaddah, Tanween, Madd", color: "#3a86ff" },
+  { n: 3, icon: "🌉", title: "Word & Qaida Bridge", sub: "Join letters into real words", color: "#14b8a6" },
+  { n: 4, icon: "🧩", title: "Sentence Builder", sub: "Arabic & Quranic phrases word by word", color: "#8338ec" },
+  { n: 5, icon: "🎙️", title: "Tajweed Studio", sub: "Qalqalah, Ghunnah, Madd and more", color: "#ff4f8b" },
+  { n: 6, icon: "🏰", title: "Starter Surahs & Hifz", sub: "Memorise short Surahs ayah by ayah", color: "#22a86a" },
+  { n: 7, icon: "🚀", title: "114 Surahs Explorer", sub: "Read every Surah, vocab & daily revision", color: "#e0a100" }
+];
+
+/* Letters: [char, English name, Arabic name, sound, example word, example translit, meaning, emoji] */
+const LETTERS = [
+  ["ا", "Alif", "أَلِف", "a", "أَسَد", "asad", "lion", "🦁"],
+  ["ب", "Baa", "بَاء", "b", "بَاب", "bāb", "door", "🚪"],
+  ["ت", "Taa", "تَاء", "t", "تُفَّاح", "tuffāḥ", "apple", "🍎"],
+  ["ث", "Thaa", "ثَاء", "th", "ثَعْلَب", "thaʿlab", "fox", "🦊"],
+  ["ج", "Jeem", "جِيم", "j", "جَمَل", "jamal", "camel", "🐫"],
+  ["ح", "Haa (deep)", "حَاء", "ḥ", "حِصَان", "ḥiṣān", "horse", "🐎"],
+  ["خ", "Khaa", "خَاء", "kh", "خُبْز", "khubz", "bread", "🍞"],
+  ["د", "Daal", "دَال", "d", "دُبّ", "dubb", "bear", "🐻"],
+  ["ذ", "Dhaal", "ذَال", "dh", "ذَهَب", "dhahab", "gold", "🪙"],
+  ["ر", "Raa", "رَاء", "r", "رُمَّان", "rummān", "pomegranate", "🌰"],
+  ["ز", "Zaay", "زَاي", "z", "زَيْتُون", "zaytūn", "olives", "🫒"],
+  ["س", "Seen", "سِين", "s", "سَمَك", "samak", "fish", "🐟"],
+  ["ش", "Sheen", "شِين", "sh", "شَمْس", "shams", "sun", "☀️"],
+  ["ص", "Saad", "صَاد", "ṣ", "صَقْر", "ṣaqr", "falcon", "🦅"],
+  ["ض", "Daad", "ضَاد", "ḍ", "ضِفْدَع", "ḍifdaʿ", "frog", "🐸"],
+  ["ط", "Taa (heavy)", "طَاء", "ṭ", "طَائِرَة", "ṭā'irah", "aeroplane", "✈️"],
+  ["ظ", "Dhaa (heavy)", "ظَاء", "ẓ", "ظَرْف", "ẓarf", "envelope", "✉️"],
+  ["ع", "Ayn", "عَيْن", "ʿ", "عَيْن", "ʿayn", "eye", "👁️"],
+  ["غ", "Ghayn", "غَيْن", "gh", "غَيْمَة", "ghaymah", "cloud", "☁️"],
+  ["ف", "Faa", "فَاء", "f", "فِيل", "fīl", "elephant", "🐘"],
+  ["ق", "Qaaf", "قَاف", "q", "قَمَر", "qamar", "moon", "🌙"],
+  ["ك", "Kaaf", "كَاف", "k", "كِتَاب", "kitāb", "book", "📖"],
+  ["ل", "Laam", "لَام", "l", "لَيْمُون", "laymūn", "lemon", "🍋"],
+  ["م", "Meem", "مِيم", "m", "مَسْجِد", "masjid", "mosque", "🕌"],
+  ["ن", "Noon", "نُون", "n", "نَجْمَة", "najmah", "star", "⭐"],
+  ["ه", "Haa (soft)", "هَاء", "h", "هِلَال", "hilāl", "crescent moon", "🌙"],
+  ["و", "Waaw", "وَاو", "w", "وَرْدَة", "wardah", "rose", "🌹"],
+  ["ي", "Yaa", "يَاء", "y", "يَد", "yad", "hand", "✋"]
+].map(([c, name, arName, s, word, wordTr, meaning, emoji], i) => ({ i, c, name, arName, s, word, wordTr, meaning, emoji }));
+
+const NON_JOINERS = "ادذرزو";
+const ZWJ = "‍";
+function letterForms(c) {
+  const joins = !NON_JOINERS.includes(c);
+  return {
+    isolated: c,
+    beginning: joins ? c + ZWJ : c,
+    middle: joins ? ZWJ + c + ZWJ : ZWJ + c,
+    end: ZWJ + c
+  };
+}
+
+/* Vowel signs (Level 2). make(letter) -> Arabic syllable, tr(letter) -> transliteration */
+const VOWELS = [
+  { id: "fatha", mark: "َ", name: "Fatha", ar: "فَتْحَة", sound: "a",
+    desc: "A small slanted line ON TOP of the letter. It opens your mouth to say “a”, like in “bat”.",
+    demo: [["بَ", "ba"], ["تَ", "ta"], ["كَ", "ka"]], make: L => L.c + "َ", tr: L => L.s + "a" },
+  { id: "kasra", mark: "ِ", name: "Kasra", ar: "كَسْرَة", sound: "i",
+    desc: "A small slanted line UNDER the letter. It makes an “i” sound, like in “sit”.",
+    demo: [["بِ", "bi"], ["تِ", "ti"], ["كِ", "ki"]], make: L => L.c + "ِ", tr: L => L.s + "i" },
+  { id: "damma", mark: "ُ", name: "Damma", ar: "ضَمَّة", sound: "u",
+    desc: "A tiny curly “و” ON TOP. Round your lips to say “u”, like in “put”.",
+    demo: [["بُ", "bu"], ["تُ", "tu"], ["كُ", "ku"]], make: L => L.c + "ُ", tr: L => L.s + "u" },
+  { id: "sukoon", mark: "ْ", name: "Sukoon", ar: "سُكُون", sound: "stop",
+    desc: "A little circle ON TOP. It means STOP — no vowel. You just say the letter's sound and stop.",
+    demo: [["أَبْ", "ab"], ["أَتْ", "at"], ["أَمْ", "am"]], make: L => "أَ" + L.c + "ْ", tr: L => "a" + L.s },
+  { id: "shaddah", mark: "ّ", name: "Shaddah", ar: "شَدَّة", sound: "double",
+    desc: "A small “w” shape ON TOP. It doubles the letter — press on it twice!",
+    demo: [["أَبَّ", "abba"], ["رَبّ", "rabb"], ["إِنَّ", "inna"]], make: L => "أَ" + L.c + "َّ", tr: L => "a" + L.s + L.s + "a" },
+  { id: "tanween", mark: "ٌ", name: "Tanween", ar: "تَنْوِين", sound: "an / in / un",
+    desc: "Double vowel marks at the END of a word. They add a hidden “n”: an, in, un.",
+    demo: [["بًا", "ban"], ["بٍ", "bin"], ["بٌ", "bun"]], make: L => L.c + "ٌ", tr: L => L.s + "un" },
+  { id: "madd", mark: "ا", name: "Madd (long vowels)", ar: "مَدّ", sound: "aa / ee / oo",
+    desc: "Alif, Waaw or Yaa after a vowel stretch the sound for 2 counts: baa, boo, bee.",
+    demo: [["بَا", "baa"], ["بِي", "bee"], ["بُو", "boo"]], make: L => L.c + "َا", tr: L => L.s + "aa" }
+];
+const CATCH_VOWELS = [
+  { m: "َ", t: "a" }, { m: "ِ", t: "i" }, { m: "ُ", t: "u" },
+  { m: "ٌ", t: "un" }, { m: "ٍ", t: "in" },
+  { m: "َا", t: "aa" }, { m: "ِي", t: "ee" }, { m: "ُو", t: "oo" }
+];
+
+/* Words for the Word Builder (tiles join into a real word) */
+const WORDS = [
+  { tiles: ["بَ", "ا", "بٌ"], tr: "bābun", en: "door", emoji: "🚪" },
+  { tiles: ["قَ", "لَ", "مٌ"], tr: "qalamun", en: "pen", emoji: "✏️" },
+  { tiles: ["شَ", "مْ", "سٌ"], tr: "shamsun", en: "sun", emoji: "☀️" },
+  { tiles: ["قَ", "مَ", "رٌ"], tr: "qamarun", en: "moon", emoji: "🌙" },
+  { tiles: ["بَ", "يْ", "تٌ"], tr: "baytun", en: "house", emoji: "🏠" },
+  { tiles: ["نُ", "و", "رٌ"], tr: "nūrun", en: "light", emoji: "💡" },
+  { tiles: ["كِ", "تَ", "ا", "بٌ"], tr: "kitābun", en: "book", emoji: "📖" },
+  { tiles: ["عِ", "لْ", "مٌ"], tr: "ʿilmun", en: "knowledge", emoji: "🧠" },
+  { tiles: ["صَ", "بْ", "رٌ"], tr: "ṣabrun", en: "patience", emoji: "⏳" },
+  { tiles: ["وَ", "لَ", "دٌ"], tr: "waladun", en: "boy", emoji: "👦" },
+  { tiles: ["رَ", "بٌّ"], tr: "rabbun", en: "Lord", emoji: "✨" },
+  { tiles: ["جَ", "نَّ", "ةٌ"], tr: "jannatun", en: "garden / Paradise", emoji: "🌳" },
+  { tiles: ["مَ", "سْ", "جِ", "دٌ"], tr: "masjidun", en: "mosque", emoji: "🕌" },
+  { tiles: ["كَ", "تَ", "بَ"], tr: "kataba", en: "he wrote", emoji: "✍️" },
+  { tiles: ["ذَ", "هَ", "بَ"], tr: "dhahaba", en: "he went", emoji: "🚶" },
+  { tiles: ["سَ", "مَ", "كٌ"], tr: "samakun", en: "fish", emoji: "🐟" },
+  { tiles: ["دِ", "ي", "نٌ"], tr: "dīnun", en: "religion / way of life", emoji: "🤲" },
+  { tiles: ["قُ", "رْ", "آ", "نٌ"], tr: "qur'ānun", en: "Quran (recitation)", emoji: "📗" }
+].map((w, i) => ({ ...w, i, ar: w.tiles.join("") }));
+
+/* Sentences (Level 4): words in reading order */
+const SENTENCES = [
+  { src: "Daily phrase", words: [["بِسْمِ", "bismi", "In the name of"], ["اللَّهِ", "llāhi", "Allah"]], en: "In the name of Allah." },
+  { src: "Daily phrase", words: [["الْحَمْدُ", "al-ḥamdu", "All praise"], ["لِلَّهِ", "lillāhi", "is for Allah"]], en: "All praise is for Allah." },
+  { src: "Daily phrase", words: [["اللَّهُ", "Allāhu", "Allah"], ["أَكْبَرُ", "akbar", "is the Greatest"]], en: "Allah is the Greatest." },
+  { src: "Daily phrase", words: [["سُبْحَانَ", "subḥāna", "Glory be to"], ["اللَّهِ", "llāh", "Allah"]], en: "Glory be to Allah." },
+  { src: "Greeting", words: [["السَّلَامُ", "as-salāmu", "Peace"], ["عَلَيْكُمْ", "ʿalaykum", "be upon you"]], en: "Peace be upon you." },
+  { src: "Arabic sentence", words: [["هَٰذَا", "hādhā", "This is"], ["كِتَابٌ", "kitābun", "a book"]], en: "This is a book." },
+  { src: "Arabic sentence", words: [["الْبَيْتُ", "al-baytu", "The house"], ["كَبِيرٌ", "kabīrun", "is big"]], en: "The house is big." },
+  { src: "Arabic sentence", words: [["أَنَا", "anā", "I"], ["أُحِبُّ", "uḥibbu", "love"], ["اللَّهَ", "Allāha", "Allah"]], en: "I love Allah." },
+  { src: "Kalimah", words: [["لَا", "lā", "There is no"], ["إِلَٰهَ", "ilāha", "god"], ["إِلَّا", "illā", "except"], ["اللَّهُ", "Allāh", "Allah"]], en: "There is no god except Allah." },
+  { src: "Quran 20:114", words: [["رَبِّ", "rabbi", "My Lord"], ["زِدْنِي", "zidnī", "increase me"], ["عِلْمًا", "ʿilmā", "in knowledge"]], en: "My Lord, increase me in knowledge." },
+  { src: "Quran 2:153", words: [["إِنَّ", "inna", "Indeed"], ["اللَّهَ", "Allāha", "Allah"], ["مَعَ", "maʿa", "is with"], ["الصَّابِرِينَ", "aṣ-ṣābirīn", "the patient ones"]], en: "Indeed, Allah is with the patient." },
+  { src: "Quran 3:134", words: [["وَاللَّهُ", "wallāhu", "And Allah"], ["يُحِبُّ", "yuḥibbu", "loves"], ["الْمُحْسِنِينَ", "al-muḥsinīn", "those who do good"]], en: "And Allah loves those who do good." },
+  { src: "Quran 2:201", words: [["رَبَّنَا", "rabbanā", "Our Lord"], ["آتِنَا", "ātinā", "give us"], ["فِي", "fī", "in"], ["الدُّنْيَا", "ad-dunyā", "this world"], ["حَسَنَةً", "ḥasanah", "good"]], en: "Our Lord, give us good in this world." }
+].map((s, i) => ({ ...s, i, ar: s.words.map(w => w[0]).join(" ") }));
+
+/* Tajweed rules (Level 5). Example parts: [before, highlighted, after] */
+const TAJWEED = [
+  { id: "qalqalah", name: "Qalqalah", emoji: "🏀", color: "#ff7a45",
+    kid: "A gentle BOUNCE! When ق ط ب ج د have a Sukoon (or you stop on them), let the sound bounce a little — like a ball tapping the floor.",
+    letters: "ق ط ب ج د", tip: "Remember the phrase قُطْبُ جَدٍّ (Qutbu Jad).",
+    ex: [
+      { p: ["لَمْ يَلِ", "دْ", ""], tr: "lam yalid", note: "Bounce on the د" },
+      { p: ["أَلَمْ يَ", "جْ", "عَلْ"], tr: "alam yajʿal", note: "Bounce on the ج" },
+      { p: ["أَ", "طْ", "عَمَهُمْ"], tr: "aṭʿamahum", note: "Bounce on the ط" },
+      { p: ["قُلْ أَعُوذُ بِرَبِّ الْفَلَ", "قْ", ""], tr: "rabbil-falaq (stopping)", note: "Strong bounce when you stop" }
+    ] },
+  { id: "ghunnah", name: "Ghunnah", emoji: "🐝", color: "#8338ec",
+    kid: "A 2-beat HUM through your nose — like a buzzing bee 🐝. It happens on نّ and مّ (Noon and Meem with Shaddah).",
+    letters: "نّ  مّ", tip: "Hold your nose gently: if the sound stops, you're doing Ghunnah!",
+    ex: [
+      { p: ["إِ", "نَّ", ""], tr: "inna", note: "Hum 2 beats on نّ" },
+      { p: ["ثُ", "مَّ", ""], tr: "thumma", note: "Hum 2 beats on مّ" },
+      { p: ["مِنَ الْجِ", "نَّ", "ةِ وَالنَّاسِ"], tr: "minal-jinnati", note: "Hum on نّ" },
+      { p: ["إِ", "نَّ", "ا أَعْطَيْنَاكَ"], tr: "innā aʿṭaynāka", note: "Hum on نّ" }
+    ] },
+  { id: "madd", name: "Madd", emoji: "🎈", color: "#3a86ff",
+    kid: "STRETCH the sound like a balloon! Alif (ا), Waaw (و) and Yaa (ي) after the right vowel stretch for 2 counts. With a Hamzah (ء) after them, stretch longer: 4–5 counts.",
+    letters: "ا و ي", tip: "Count on your fingers: 1-2 for normal Madd, 1-2-3-4 for long Madd.",
+    ex: [
+      { p: ["", "قَا", "لَ"], tr: "qāla", note: "Natural Madd: 2 counts" },
+      { p: ["يَ", "قُو", "لُ"], tr: "yaqūlu", note: "Natural Madd: 2 counts" },
+      { p: ["الرَّ", "حِي", "مِ"], tr: "ar-raḥīm", note: "Natural Madd: 2 counts" },
+      { p: ["إِذَا ", "جَاءَ", ""], tr: "idhā jā'a", note: "Connected Madd: 4–5 counts" }
+    ] },
+  { id: "laam", name: "Heavy & Light Laam", emoji: "🏋️", color: "#14b8a6",
+    kid: "The Laam in the word اللَّه changes! After a Fatha or Damma it's HEAVY (full mouth: “Allaah”). After a Kasra it's LIGHT (thin: “lillaah”).",
+    letters: "اللَّه", tip: "Heavy after a / u. Light after i.",
+    ex: [
+      { p: ["قُلْ هُوَ ", "اللَّهُ", " أَحَدٌ"], tr: "huwallāhu", note: "Heavy — after Fatha" },
+      { p: ["نَصْرُ ", "اللَّهِ", ""], tr: "naṣrullāhi", note: "Heavy — after Damma" },
+      { p: ["بِسْمِ ", "اللَّهِ", ""], tr: "bismillāhi", note: "Light — after Kasra" },
+      { p: ["الْحَمْدُ ", "لِلَّهِ", ""], tr: "lillāhi", note: "Light — after Kasra" }
+    ] },
+  { id: "ikhfa", name: "Ikhfa (Hide)", emoji: "🙈", color: "#e0a100",
+    kid: "HIDE the Noon! When نْ or Tanween comes before one of 15 letters, don't say a clear “n” — hide it softly in your nose for 2 beats.",
+    letters: "ت ث ج د ذ ز س ش ص ض ط ظ ف ق ك", tip: "Ikhfa is the biggest group: 15 letters!",
+    ex: [
+      { p: ["مِ", "نْ شَ", "رِّ"], tr: "min sharri", note: "نْ before ش — hide it" },
+      { p: ["وَلَا أَ", "نْتُ", "مْ"], tr: "wa lā antum", note: "نْ before ت — hide it" },
+      { p: ["بِحِجَارَةٍ مِّ", "نْ سِ", "جِّيلٍ"], tr: "min sijjīl", note: "نْ before س — hide it" }
+    ] },
+  { id: "idgham", name: "Idgham (Merge)", emoji: "🤝", color: "#22a86a",
+    kid: "MERGE! When نْ or Tanween comes before ي ر م ل و ن, the Noon disappears into the next letter. With ي ن م و you hum (Ghunnah); with ل ر there's no hum.",
+    letters: "ي ر م ل و ن", tip: "Remember the word يَرْمَلُون (Yarmaloon).",
+    ex: [
+      { p: ["حَبْلٌ ", "مِّن مَّ", "سَدٍ"], tr: "ḥablum mim masad", note: "Merge into م — with hum" },
+      { p: ["وَيْ", "لٌ لِّ", "كُلِّ"], tr: "waylul-likulli", note: "Merge into ل — no hum" },
+      { p: ["هُمَزَ", "ةٍ لُّ", "مَزَةٍ"], tr: "humazatil-lumazah", note: "Merge into ل — no hum" }
+    ] },
+  { id: "iqlab", name: "Iqlab (Swap)", emoji: "🔄", color: "#ff4f8b",
+    kid: "SWAP! When نْ or Tanween comes before ب, the “n” turns into a soft “m” sound with a 2-beat hum. Many Mushafs show a tiny Meem (ۢ) as a clue.",
+    letters: "ب", tip: "Only ONE letter for Iqlab: ب.",
+    ex: [
+      { p: ["لَيُ", "نبَ", "ذَنَّ"], tr: "layumbadhanna", note: "ن before ب sounds like م" },
+      { p: ["مِ", "نْ بَ", "عْدِ"], tr: "mim baʿdi", note: "ن before ب sounds like م" },
+      { p: ["سَمِي", "عٌ بَ", "صِيرٌ"], tr: "samīʿum baṣīr", note: "Tanween before ب sounds like م" }
+    ] }
+];
+
+/* High-frequency Quranic vocabulary (Level 7 flashcards) */
+const VOCAB = [
+  ["اللَّه", "Allāh", "Allah", "🌟"], ["رَبّ", "rabb", "Lord", "✨"], ["قَالَ", "qāla", "he said", "💬"],
+  ["يَوْم", "yawm", "day", "📅"], ["أَرْض", "arḍ", "earth", "🌍"], ["سَمَاء", "samā'", "sky", "🌌"],
+  ["نَاس", "nās", "people", "👨‍👩‍👧"], ["قَلْب", "qalb", "heart", "❤️"], ["نُور", "nūr", "light", "💡"],
+  ["عِلْم", "ʿilm", "knowledge", "🧠"], ["رَحْمَة", "raḥmah", "mercy", "🤲"], ["كِتَاب", "kitāb", "book", "📖"],
+  ["صَلَاة", "ṣalāh", "prayer", "🕌"], ["جَنَّة", "jannah", "Paradise / garden", "🌳"], ["نَار", "nār", "fire", "🔥"],
+  ["حَقّ", "ḥaqq", "truth", "✅"], ["خَيْر", "khayr", "good", "👍"], ["عَبْد", "ʿabd", "servant (of Allah)", "🙇"],
+  ["آمَنُوا", "āmanū", "they believed", "💚"], ["عَمِلُوا", "ʿamilū", "they did (deeds)", "🛠️"], ["يَعْلَمُ", "yaʿlamu", "he knows", "🔍"],
+  ["فِي", "fī", "in", "📦"], ["مِنْ", "min", "from", "➡️"], ["عَلَى", "ʿalā", "on", "⬆️"],
+  ["إِلَى", "ilā", "to / towards", "🎯"], ["إِنَّ", "inna", "indeed / surely", "❗"], ["لَا", "lā", "no / not", "🚫"],
+  ["هُوَ", "huwa", "he / He", "☝️"], ["نَحْنُ", "naḥnu", "we", "👥"], ["مَاء", "mā'", "water", "💧"]
+].map(([ar, tr, en, emoji], i) => ({ i, ar, tr, en, emoji }));
+
+/* ---------------- Surah index (all 114) ---------------- */
+const AYAH_COUNTS = [7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
+const SURAH_EN = ["Al-Fatihah","Al-Baqarah","Aal-Imran","An-Nisa","Al-Ma'idah","Al-An'am","Al-A'raf","Al-Anfal","At-Tawbah","Yunus","Hud","Yusuf","Ar-Ra'd","Ibrahim","Al-Hijr","An-Nahl","Al-Isra","Al-Kahf","Maryam","Ta-Ha","Al-Anbiya","Al-Hajj","Al-Mu'minun","An-Nur","Al-Furqan","Ash-Shu'ara","An-Naml","Al-Qasas","Al-Ankabut","Ar-Rum","Luqman","As-Sajdah","Al-Ahzab","Saba","Fatir","Ya-Sin","As-Saffat","Sad","Az-Zumar","Ghafir","Fussilat","Ash-Shura","Az-Zukhruf","Ad-Dukhan","Al-Jathiyah","Al-Ahqaf","Muhammad","Al-Fath","Al-Hujurat","Qaf","Adh-Dhariyat","At-Tur","An-Najm","Al-Qamar","Ar-Rahman","Al-Waqi'ah","Al-Hadid","Al-Mujadilah","Al-Hashr","Al-Mumtahanah","As-Saff","Al-Jumu'ah","Al-Munafiqun","At-Taghabun","At-Talaq","At-Tahrim","Al-Mulk","Al-Qalam","Al-Haqqah","Al-Ma'arij","Nuh","Al-Jinn","Al-Muzzammil","Al-Muddaththir","Al-Qiyamah","Al-Insan","Al-Mursalat","An-Naba","An-Nazi'at","Abasa","At-Takwir","Al-Infitar","Al-Mutaffifin","Al-Inshiqaq","Al-Buruj","At-Tariq","Al-A'la","Al-Ghashiyah","Al-Fajr","Al-Balad","Ash-Shams","Al-Layl","Ad-Duha","Ash-Sharh","At-Tin","Al-Alaq","Al-Qadr","Al-Bayyinah","Az-Zalzalah","Al-Adiyat","Al-Qari'ah","At-Takathur","Al-Asr","Al-Humazah","Al-Fil","Quraysh","Al-Ma'un","Al-Kawthar","Al-Kafirun","An-Nasr","Al-Masad","Al-Ikhlas","Al-Falaq","An-Nas"];
+const SURAH_AR = ["الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس","هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه","الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم","لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر","غافر","فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق","الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة","الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة","المعارج","نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبأ","النازعات","عبس","التكوير","الانفطار","المطففين","الانشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد","الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات","القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر","المسد","الإخلاص","الفلق","الناس"];
+const MEDINAN = new Set([2,3,4,5,8,9,13,22,24,33,47,48,49,55,57,58,59,60,61,62,63,64,65,66,76,98,99,110]);
+/* Juz start points [surah, ayah] for Juz 1..30 */
+const JUZ_START = [[1,1],[2,142],[2,253],[3,93],[4,24],[4,148],[5,83],[6,111],[7,88],[8,41],[9,93],[11,6],[12,53],[15,1],[17,1],[18,75],[21,1],[23,1],[25,21],[27,56],[29,46],[33,31],[36,28],[39,32],[41,47],[46,1],[51,31],[58,1],[67,1],[78,1]];
+
+const AYAH_OFFSET = AYAH_COUNTS.reduce((acc, n, i) => { acc.push(i === 0 ? 0 : acc[i - 1] + AYAH_COUNTS[i - 1]); return acc; }, []);
+const globalAyah = (s, a) => AYAH_OFFSET[s - 1] + a;
+const JUZ_GLOBAL = JUZ_START.map(([s, a]) => globalAyah(s, a));
+function juzOf(s, a) { const g = globalAyah(s, a); let j = 1; JUZ_GLOBAL.forEach((start, i) => { if (g >= start) j = i + 1; }); return j; }
+
+const SURAHS = AYAH_COUNTS.map((ayahs, i) => {
+  const n = i + 1, j1 = juzOf(n, 1), j2 = juzOf(n, ayahs);
+  return { n, en: SURAH_EN[i], ar: SURAH_AR[i], ayahs, type: MEDINAN.has(n) ? "Madani" : "Makki", juzFrom: j1, juzTo: j2 };
+});
+
+const STARTER_SURAHS = [1, 114, 113, 112, 111, 110, 109, 108, 107, 106, 105, 104, 103, 102];
+
+/* Offline text for starter Surahs: [Arabic, transliteration, simple meaning] */
+const OFFLINE_SURAHS = {
+  1: [
+    ["بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ", "Bismillāhir-raḥmānir-raḥīm", "In the name of Allah, the Most Kind, the Most Merciful."],
+    ["الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ", "Al-ḥamdu lillāhi rabbil-ʿālamīn", "All praise is for Allah, Lord of all the worlds."],
+    ["الرَّحْمَٰنِ الرَّحِيمِ", "Ar-raḥmānir-raḥīm", "The Most Kind, the Most Merciful."],
+    ["مَالِكِ يَوْمِ الدِّينِ", "Māliki yawmid-dīn", "Master of the Day of Judgement."],
+    ["إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ", "Iyyāka naʿbudu wa iyyāka nastaʿīn", "You alone we worship, and You alone we ask for help."],
+    ["اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ", "Ihdinaṣ-ṣirāṭal-mustaqīm", "Guide us to the straight path,"],
+    ["صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ", "Ṣirāṭal-ladhīna anʿamta ʿalayhim ghayril-maghḍūbi ʿalayhim wa laḍ-ḍāllīn", "the path of those You have blessed — not of those who earned Your anger, nor of those who went astray."]
+  ],
+  114: [
+    ["قُلْ أَعُوذُ بِرَبِّ النَّاسِ", "Qul aʿūdhu birabbin-nās", "Say: I seek protection with the Lord of people,"],
+    ["مَلِكِ النَّاسِ", "Malikin-nās", "the King of people,"],
+    ["إِلَٰهِ النَّاسِ", "Ilāhin-nās", "the God of people,"],
+    ["مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ", "Min sharril-waswāsil-khannās", "from the evil of the sneaky whisperer"],
+    ["الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ", "Alladhī yuwaswisu fī ṣudūrin-nās", "who whispers into the hearts of people,"],
+    ["مِنَ الْجِنَّةِ وَالنَّاسِ", "Minal-jinnati wan-nās", "from among the jinn and people."]
+  ],
+  113: [
+    ["قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ", "Qul aʿūdhu birabbil-falaq", "Say: I seek protection with the Lord of the daybreak"],
+    ["مِن شَرِّ مَا خَلَقَ", "Min sharri mā khalaq", "from the evil of what He created,"],
+    ["وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ", "Wa min sharri ghāsiqin idhā waqab", "and from the evil of the dark night when it settles,"],
+    ["وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ", "Wa min sharrin-naffāthāti fil-ʿuqad", "and from the evil of those who blow on knots,"],
+    ["وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ", "Wa min sharri ḥāsidin idhā ḥasad", "and from the evil of a jealous person when they envy."]
+  ],
+  112: [
+    ["قُلْ هُوَ اللَّهُ أَحَدٌ", "Qul huwallāhu aḥad", "Say: He is Allah, the One."],
+    ["اللَّهُ الصَّمَدُ", "Allāhuṣ-ṣamad", "Allah — everyone needs Him, and He needs no one."],
+    ["لَمْ يَلِدْ وَلَمْ يُولَدْ", "Lam yalid wa lam yūlad", "He has no children, and He was not born."],
+    ["وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ", "Wa lam yakul-lahū kufuwan aḥad", "And there is nothing like Him at all."]
+  ],
+  111: [
+    ["تَبَّتْ يَدَا أَبِي لَهَبٍ وَتَبَّ", "Tabbat yadā abī lahabiw-wa tabb", "The hands of Abu Lahab are ruined, and he is ruined."],
+    ["مَا أَغْنَىٰ عَنْهُ مَالُهُ وَمَا كَسَبَ", "Mā aghnā ʿanhu māluhū wa mā kasab", "His wealth and what he earned did not help him."],
+    ["سَيَصْلَىٰ نَارًا ذَاتَ لَهَبٍ", "Sayaṣlā nāran dhāta lahab", "He will enter a blazing fire,"],
+    ["وَامْرَأَتُهُ حَمَّالَةَ الْحَطَبِ", "Wamra'atuhū ḥammālatal-ḥaṭab", "and his wife too, the carrier of firewood,"],
+    ["فِي جِيدِهَا حَبْلٌ مِّن مَّسَدٍ", "Fī jīdihā ḥablum mim masad", "with a rope of palm fibre around her neck."]
+  ],
+  110: [
+    ["إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ", "Idhā jā'a naṣrullāhi wal-fatḥ", "When Allah's help and the victory come,"],
+    ["وَرَأَيْتَ النَّاسَ يَدْخُلُونَ فِي دِينِ اللَّهِ أَفْوَاجًا", "Wa ra'aytan-nāsa yadkhulūna fī dīnillāhi afwājā", "and you see people entering Allah's religion in crowds,"],
+    ["فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ إِنَّهُ كَانَ تَوَّابًا", "Fasabbiḥ biḥamdi rabbika wastaghfirh, innahū kāna tawwābā", "then praise your Lord and ask His forgiveness. He always accepts those who turn back to Him."]
+  ],
+  109: [
+    ["قُلْ يَا أَيُّهَا الْكَافِرُونَ", "Qul yā ayyuhal-kāfirūn", "Say: O you who disbelieve,"],
+    ["لَا أَعْبُدُ مَا تَعْبُدُونَ", "Lā aʿbudu mā taʿbudūn", "I do not worship what you worship,"],
+    ["وَلَا أَنتُمْ عَابِدُونَ مَا أَعْبُدُ", "Wa lā antum ʿābidūna mā aʿbud", "and you do not worship what I worship."],
+    ["وَلَا أَنَا عَابِدٌ مَّا عَبَدتُّمْ", "Wa lā ana ʿābidum mā ʿabattum", "I will never worship what you worship,"],
+    ["وَلَا أَنتُمْ عَابِدُونَ مَا أَعْبُدُ", "Wa lā antum ʿābidūna mā aʿbud", "and you will not worship what I worship."],
+    ["لَكُمْ دِينُكُمْ وَلِيَ دِينِ", "Lakum dīnukum wa liya dīn", "You have your religion, and I have mine."]
+  ],
+  108: [
+    ["إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ", "Innā aʿṭaynākal-kawthar", "We have given you Al-Kawthar (a river of great goodness)."],
+    ["فَصَلِّ لِرَبِّكَ وَانْحَرْ", "Faṣalli lirabbika wanḥar", "So pray to your Lord and sacrifice for Him."],
+    ["إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ", "Inna shāni'aka huwal-abtar", "The one who hates you is the one cut off from goodness."]
+  ],
+  107: [
+    ["أَرَأَيْتَ الَّذِي يُكَذِّبُ بِالدِّينِ", "Ara'aytal-ladhī yukadhdhibu bid-dīn", "Have you seen the one who denies the Day of Judgement?"],
+    ["فَذَٰلِكَ الَّذِي يَدُعُّ الْيَتِيمَ", "Fadhālikal-ladhī yaduʿʿul-yatīm", "That is the one who pushes the orphan away,"],
+    ["وَلَا يَحُضُّ عَلَىٰ طَعَامِ الْمِسْكِينِ", "Wa lā yaḥuḍḍu ʿalā ṭaʿāmil-miskīn", "and does not encourage feeding the poor."],
+    ["فَوَيْلٌ لِّلْمُصَلِّينَ", "Fawaylul-lil-muṣallīn", "So woe to those who pray"],
+    ["الَّذِينَ هُمْ عَن صَلَاتِهِمْ سَاهُونَ", "Alladhīna hum ʿan ṣalātihim sāhūn", "but are careless about their prayer,"],
+    ["الَّذِينَ هُمْ يُرَاءُونَ", "Alladhīna hum yurā'ūn", "those who only want to be seen,"],
+    ["وَيَمْنَعُونَ الْمَاعُونَ", "Wa yamnaʿūnal-māʿūn", "and refuse to lend even small help."]
+  ],
+  106: [
+    ["لِإِيلَافِ قُرَيْشٍ", "Li'īlāfi quraysh", "For the safety and comfort of Quraysh,"],
+    ["إِيلَافِهِمْ رِحْلَةَ الشِّتَاءِ وَالصَّيْفِ", "Īlāfihim riḥlatash-shitā'i waṣ-ṣayf", "their safe journeys in winter and summer,"],
+    ["فَلْيَعْبُدُوا رَبَّ هَٰذَا الْبَيْتِ", "Falyaʿbudū rabba hādhal-bayt", "so let them worship the Lord of this House (the Kaʿbah),"],
+    ["الَّذِي أَطْعَمَهُم مِّن جُوعٍ وَآمَنَهُم مِّنْ خَوْفٍ", "Alladhī aṭʿamahum min jūʿiw-wa āmanahum min khawf", "who fed them when they were hungry and kept them safe from fear."]
+  ],
+  105: [
+    ["أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَابِ الْفِيلِ", "Alam tara kayfa faʿala rabbuka bi'aṣḥābil-fīl", "Have you not seen what your Lord did to the people of the elephant?"],
+    ["أَلَمْ يَجْعَلْ كَيْدَهُمْ فِي تَضْلِيلٍ", "Alam yajʿal kaydahum fī taḍlīl", "Did He not make their plan fail?"],
+    ["وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ", "Wa arsala ʿalayhim ṭayran abābīl", "He sent flocks of birds against them,"],
+    ["تَرْمِيهِم بِحِجَارَةٍ مِّن سِجِّيلٍ", "Tarmīhim biḥijāratim min sijjīl", "throwing stones of baked clay at them,"],
+    ["فَجَعَلَهُمْ كَعَصْفٍ مَّأْكُولٍ", "Fajaʿalahum kaʿaṣfim ma'kūl", "and made them like eaten-up straw."]
+  ],
+  104: [
+    ["وَيْلٌ لِّكُلِّ هُمَزَةٍ لُّمَزَةٍ", "Waylul-likulli humazatil-lumazah", "Woe to everyone who mocks and insults others,"],
+    ["الَّذِي جَمَعَ مَالًا وَعَدَّدَهُ", "Alladhī jamaʿa mālaw-wa ʿaddadah", "who gathers money and keeps counting it,"],
+    ["يَحْسَبُ أَنَّ مَالَهُ أَخْلَدَهُ", "Yaḥsabu anna mālahū akhladah", "thinking his money will make him live forever."],
+    ["كَلَّا لَيُنبَذَنَّ فِي الْحُطَمَةِ", "Kallā, layumbadhanna fil-ḥuṭamah", "No! He will be thrown into the Crusher."],
+    ["وَمَا أَدْرَاكَ مَا الْحُطَمَةُ", "Wa mā adrāka mal-ḥuṭamah", "And what will make you know what the Crusher is?"],
+    ["نَارُ اللَّهِ الْمُوقَدَةُ", "Nārullāhil-mūqadah", "It is Allah's fire, fiercely lit,"],
+    ["الَّتِي تَطَّلِعُ عَلَى الْأَفْئِدَةِ", "Allatī taṭṭaliʿu ʿalal-af'idah", "which reaches right to the hearts."],
+    ["إِنَّهَا عَلَيْهِم مُّؤْصَدَةٌ", "Innahā ʿalayhim mu'ṣadah", "It will be closed in over them,"],
+    ["فِي عَمَدٍ مُّمَدَّدَةٍ", "Fī ʿamadim mumaddadah", "in long, stretched-out columns."]
+  ],
+  103: [
+    ["وَالْعَصْرِ", "Wal-ʿaṣr", "By time!"],
+    ["إِنَّ الْإِنسَانَ لَفِي خُسْرٍ", "Innal-insāna lafī khusr", "Surely, people are in loss,"],
+    ["إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ", "Illal-ladhīna āmanū wa ʿamiluṣ-ṣāliḥāti wa tawāṣaw bil-ḥaqqi wa tawāṣaw biṣ-ṣabr", "except those who believe, do good deeds, remind each other of the truth, and remind each other to be patient."]
+  ],
+  102: [
+    ["أَلْهَاكُمُ التَّكَاثُرُ", "Alhākumut-takāthur", "Wanting more and more distracts you,"],
+    ["حَتَّىٰ زُرْتُمُ الْمَقَابِرَ", "Ḥattā zurtumul-maqābir", "until you reach the graves."],
+    ["كَلَّا سَوْفَ تَعْلَمُونَ", "Kallā sawfa taʿlamūn", "No! You will soon know."],
+    ["ثُمَّ كَلَّا سَوْفَ تَعْلَمُونَ", "Thumma kallā sawfa taʿlamūn", "Again, no! You will soon know."],
+    ["كَلَّا لَوْ تَعْلَمُونَ عِلْمَ الْيَقِينِ", "Kallā law taʿlamūna ʿilmal-yaqīn", "No! If only you knew for certain..."],
+    ["لَتَرَوُنَّ الْجَحِيمَ", "Latarawunnal-jaḥīm", "you would surely see the Hellfire."],
+    ["ثُمَّ لَتَرَوُنَّهَا عَيْنَ الْيَقِينِ", "Thumma latarawunnahā ʿaynal-yaqīn", "Then you will surely see it with your own eyes."],
+    ["ثُمَّ لَتُسْأَلُنَّ يَوْمَئِذٍ عَنِ النَّعِيمِ", "Thumma latus'alunna yawma'idhin ʿanin-naʿīm", "Then on that Day you will be asked about the blessings you enjoyed."]
+  ]
+};
+
+const BISMILLAH = "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ";
+
+/* Missions per level: k = counter key, t = target */
+const MISSIONS = {
+  1: [{ k: "l1_seen", t: 28, label: "Meet all 28 letters" }, { k: "l1_game", t: 10, label: "Catch 10 letters in Letter & Sound Hunter" }],
+  2: [{ k: "l2_seen", t: 7, label: "Explore all 7 vowel signs" }, { k: "l2_game", t: 10, label: "Catch 10 bubbles in Vowel Catcher" }],
+  3: [{ k: "l3_built", t: 8, label: "Build 8 different words" }, { k: "l3_match", t: 10, label: "Match 10 sounds to words" }],
+  4: [{ k: "l4_seen", t: 6, label: "Study 6 sentences" }, { k: "l4_scramble", t: 5, label: "Unscramble 5 sentences" }],
+  5: [{ k: "l5_seen", t: 7, label: "Open all 7 Tajweed lessons" }, { k: "l5_quiz", t: 10, label: "Spot 10 Tajweed rules" }],
+  6: [{ k: "l6_practiced", t: 5, label: "Practise 5 starter Surahs" }, { k: "l6_order", t: 5, label: "Solve 5 Verse Order puzzles" }, { k: "mem", t: 3, label: "Memorise 3 Surahs" }],
+  7: [{ k: "l7_explored", t: 5, label: "Open 5 Surahs in the Explorer" }, { k: "l7_cards", t: 20, label: "Flip 20 vocabulary cards" }, { k: "daily", t: 3, label: "Finish 3 Daily Missions" }]
+};
+
+const BADGES = [
+  { id: "first_star", e: "⭐", name: "First Star", desc: "Earn your very first star" },
+  { id: "lvl1", e: "🔤", name: "Letter Master", desc: "Complete Alphabet Island" },
+  { id: "lvl2", e: "🌊", name: "Vowel Voyager", desc: "Complete Vowel Valley" },
+  { id: "lvl3", e: "🧱", name: "Word Wizard", desc: "Complete Word & Qaida Bridge" },
+  { id: "lvl4", e: "🧩", name: "Sentence Star", desc: "Complete Sentence Builder" },
+  { id: "lvl5", e: "🎙️", name: "Tajweed Pro", desc: "Complete Tajweed Studio" },
+  { id: "lvl6", e: "🏰", name: "Hifz Hero", desc: "Complete Starter Surahs & Hifz" },
+  { id: "lvl7", e: "🚀", name: "Quran Explorer", desc: "Complete the 114 Surahs Explorer" },
+  { id: "mem1", e: "📗", name: "First Surah", desc: "Mark your first Surah as memorised" },
+  { id: "streak3", e: "🔥", name: "3-Day Streak", desc: "Practise 3 days in a row" },
+  { id: "streak7", e: "🌟", name: "7-Day Streak", desc: "Practise 7 days in a row" },
+  { id: "stars100", e: "💯", name: "100 Stars", desc: "Collect 100 stars" },
+  { id: "daily1", e: "🎯", name: "Mission Accomplished", desc: "Finish a Daily Mission" }
+];
+
+const AVATARS = ["🦁", "🐯", "🦅", "🐬", "🚀", "⚽", "🐪", "🌟", "🐢", "🦊", "🐼", "🦄"];
+const PRAISE = ["MashaAllah! ⭐", "Brilliant! 🎉", "You got it! 🌟", "Super job! 🚀", "Amazing! 💪", "Well done! 👏"];
+const TRY_AGAIN = "Almost! Listen again and give it another try 💛";
+/* =====================================================================
+   CORE — storage, profiles, progress, voice, sound effects, recitation
+   player, mic practice, UI helpers and the reusable quiz engine
+   ===================================================================== */
+
+const $ = (sel, el = document) => el.querySelector(sel);
+const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const shuffle = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const sample = (a, n, not) => shuffle(a.filter(x => x !== not)).slice(0, n);
+const todayStr = (d = new Date()) => d.toISOString().slice(0, 10);
+
+/* ---------------- Storage & profiles ---------------- */
+const DEFAULT_SETTINGS = { theme: "day", translit: true, translation: true, voiceOn: true, rate: "normal", autoHints: false };
+const Store = {
+  KEY: "qaq_store_v1",
+  d: null,
+  load() {
+    try { this.d = JSON.parse(localStorage.getItem(this.KEY)); } catch (e) { this.d = null; }
+    if (!this.d || !Array.isArray(this.d.profiles)) this.d = { profiles: [], active: null, settings: {} };
+    this.d.settings = { ...DEFAULT_SETTINGS, ...this.d.settings };
+  },
+  save() {
+    try { localStorage.setItem(this.KEY, JSON.stringify(this.d)); }
+    catch (e) { toast("Progress couldn't be saved on this device (storage is full or blocked)."); }
+  },
+  get settings() { return this.d.settings; },
+  get profile() { return this.d.profiles.find(p => p.id === this.d.active) || null; }
+};
+
+function newProfile(name, avatar, level) {
+  return { id: "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), name, avatar,
+    startLevel: level, currentLevel: level, stars: 0, badges: [], streak: 0, lastDay: null,
+    c: {}, s: {}, created: Date.now() };
+}
+function count(k) { const p = Store.profile; if (!p) return 0; return p.s[k] ? Object.keys(p.s[k]).length : (p.c[k] || 0); }
+function inc(k, n = 1) { const p = Store.profile; if (!p) return; p.c[k] = (p.c[k] || 0) + n; afterProgress(); }
+function markSeen(k, id) { const p = Store.profile; if (!p) return; p.s[k] = p.s[k] || {}; if (!p.s[k][id]) { p.s[k][id] = true; afterProgress(); } }
+function unmarkSeen(k, id) { const p = Store.profile; if (p && p.s[k]) { delete p.s[k][id]; afterProgress(); } }
+function hasSeen(k, id) { const p = Store.profile; return !!(p && p.s[k] && p.s[k][id]); }
+function levelProgress(n) {
+  const ms = MISSIONS[n];
+  return ms.reduce((sum, m) => sum + Math.min(count(m.k) / m.t, 1), 0) / ms.length;
+}
+
+function touchStreak() {
+  const p = Store.profile; if (!p) return;
+  const today = todayStr();
+  if (p.lastDay === today) return;
+  const y = new Date(); y.setDate(y.getDate() - 1);
+  p.streak = p.lastDay === todayStr(y) ? p.streak + 1 : 1;
+  p.lastDay = today;
+}
+function addStars(n = 1) {
+  const p = Store.profile; if (!p) return;
+  p.stars += n; touchStreak(); afterProgress();
+  const el = $("#starCount"); if (el) { el.textContent = p.stars; el.parentElement.classList.remove("popin"); void el.offsetWidth; el.parentElement.classList.add("popin"); }
+}
+function afterProgress() { checkBadges(); Store.save(); renderTopbar(); }
+
+function checkBadges() {
+  const p = Store.profile; if (!p) return;
+  const rules = {
+    first_star: p.stars >= 1, stars100: p.stars >= 100, streak3: p.streak >= 3, streak7: p.streak >= 7,
+    mem1: count("mem") >= 1, daily1: count("daily") >= 1
+  };
+  for (let n = 1; n <= 7; n++) rules["lvl" + n] = levelProgress(n) >= 1;
+  BADGES.forEach(b => {
+    if (rules[b.id] && !p.badges.includes(b.id)) {
+      p.badges.push(b.id);
+      setTimeout(() => celebrateBadge(b), 600);
+    }
+  });
+}
+function celebrateBadge(b) {
+  Sfx.fanfare(); confetti();
+  modal(`<div style="font-size:4.5rem">${b.e}</div><h2>New badge: ${esc(b.name)}!</h2><p class="muted">${esc(b.desc)}</p>
+    <button class="btn pri" data-close>Yay! 🎉</button>`);
+  Voice.say(`Wonderful! You earned the ${b.name} badge!`, true);
+}
+
+/* ---------------- Voice (Web Speech API) ---------------- */
+const Voice = {
+  list: [], warned: false,
+  native: window.AndroidTTS || null,
+  init() {
+    if (this.native) return;
+    if (!("speechSynthesis" in window)) return;
+    const load = () => { this.list = speechSynthesis.getVoices() || []; };
+    load(); speechSynthesis.onvoiceschanged = load;
+  },
+  find(lang) {
+    if (this.native) { try { return this.native.hasLang(lang) ? { name: "Android Text-to-Speech", lang: lang === "ar" ? "ar" : "en" } : null; } catch (e) { return null; } }
+    const L = this.list;
+    if (lang === "ar") return L.find(v => /^ar[-_]SA/i.test(v.lang)) || L.find(v => /^ar/i.test(v.lang));
+    return L.find(v => /^en[-_]GB/i.test(v.lang)) || L.find(v => /^en/i.test(v.lang));
+  },
+  hasArabic() { return !!this.find("ar"); },
+  /* speak(): returns true if speech started. quiet=true suppresses "voice off" toasts (used for automatic speech). */
+  speak(text, lang = "ar", quiet = false) {
+    const S = Store.settings;
+    if (!S.voiceOn) { if (!quiet) toast("🔇 Voice Help is off — turn it on in ⚙️ Settings."); return false; }
+    if (this.native) {
+      if (lang === "ar" && !this.find("ar")) {
+        Sfx.ding();
+        if (!quiet && !this.warned) { toast("No Arabic voice on this phone. Install it: Settings › Text-to-speech › Google › Install voice data › Arabic."); this.warned = true; }
+        return false;
+      }
+      const slow = S.rate === "slow";
+      this.native.speak(String(text), lang === "ar" ? "ar" : "en", lang === "ar" ? (slow ? 0.55 : 0.85) : (slow ? 0.75 : 1));
+      return true;
+    }
+    if (!("speechSynthesis" in window)) { Sfx.ding(); if (!quiet) toast("This device can't speak yet — read along with the words!"); return false; }
+    const v = this.find(lang);
+    if (lang === "ar" && !v) {
+      Sfx.ding();
+      if (!quiet && !this.warned) { toast("No Arabic voice on this device. Surah recitations still work online — or add an Arabic voice in your device's speech settings."); this.warned = true; }
+      return false;
+    }
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    if (v) { u.voice = v; u.lang = v.lang; } else u.lang = lang === "ar" ? "ar-SA" : "en-GB";
+    const slow = S.rate === "slow";
+    u.rate = lang === "ar" ? (slow ? 0.5 : 0.8) : (slow ? 0.75 : 0.98);
+    u.pitch = lang === "ar" ? 1 : 1.12;
+    speechSynthesis.speak(u);
+    return true;
+  },
+  /* English spoken hint. auto=true only speaks when "Auto-Read Hints" is ON. */
+  say(text, auto = false) {
+    if (auto && (!Store.settings.autoHints || !Store.settings.voiceOn)) return;
+    this.speak(text, "en", auto);
+  },
+  stop() { if (this.native) { try { this.native.stop(); } catch (e) {} return; } if ("speechSynthesis" in window) speechSynthesis.cancel(); }
+};
+
+/* ---------------- Sound effects (Web Audio API) ---------------- */
+const Sfx = {
+  ctx: null,
+  get() {
+    try {
+      if (!this.ctx) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; this.ctx = new C(); }
+      if (this.ctx.state === "suspended") this.ctx.resume();
+      return this.ctx;
+    } catch (e) { return null; }
+  },
+  tone(freq, at = 0, dur = 0.2, type = "sine", vol = 0.14) {
+    const c = this.get(); if (!c) return;
+    const o = c.createOscillator(), g = c.createGain(), t = c.currentTime + at;
+    o.type = type; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(c.destination); o.start(t); o.stop(t + dur + 0.05);
+  },
+  chime() { [660, 880, 1320].forEach((f, i) => this.tone(f, i * 0.09, 0.3)); },
+  soft() { this.tone(392, 0, 0.18, "triangle", 0.09); this.tone(330, 0.13, 0.22, "triangle", 0.08); },
+  ding() { this.tone(988, 0, 0.35, "sine", 0.1); this.tone(1480, 0.05, 0.3, "sine", 0.05); },
+  pop() { this.tone(520, 0, 0.08, "square", 0.05); this.tone(900, 0.04, 0.1, "sine", 0.08); },
+  fanfare() { [523, 659, 784, 1047, 784, 1047].forEach((f, i) => this.tone(f, i * 0.11, 0.28, "triangle", 0.1)); }
+};
+
+/* ---------------- Recitation player (Ayah audio) ---------------- */
+const AUDIO_BASE = "https://cdn.islamic.network/quran/audio/128/ar.alafasy/";
+const Player = {
+  audio: new Audio(), timer: null, items: [], idx: 0, repLeft: 0, opts: {}, active: false,
+  play(items, opts = {}) {
+    this.stop(); this.items = items; this.opts = opts; this.idx = 0; this.active = true;
+    this.repLeft = opts.repeat || 1; this.start();
+  },
+  start() {
+    if (!this.active) return;
+    if (this.idx >= this.items.length) { this.active = false; this.opts.onEnd && this.opts.onEnd(); return; }
+    const it = this.items[this.idx];
+    this.opts.onAyah && this.opts.onAyah(it, this.idx);
+    const a = this.audio;
+    a.src = AUDIO_BASE + it.g + ".mp3";
+    a.onended = () => {
+      const gap = this.opts.listenRepeat ? Math.max(1500, (a.duration || 3) * 1000 + 800) : 350;
+      if (this.opts.listenRepeat) toast("🗣️ Your turn — say it back!", gap - 200);
+      this.timer = setTimeout(() => this.next(), gap);
+    };
+    a.onerror = () => {
+      if (!this.active) return;
+      // Offline / blocked: fall back to device Arabic voice, otherwise a gentle chime.
+      const spoken = Voice.speak(it.ar, "ar", true);
+      if (!spoken) { Sfx.ding(); toast("📡 Recitation audio needs internet. Read along with the text for now!"); this.stop(); this.opts.onEnd && this.opts.onEnd(); return; }
+      this.timer = setTimeout(() => this.next(), 2500 + it.ar.length * 90);
+    };
+    a.play().catch(() => a.onerror());
+  },
+  next() {
+    if (!this.active) return;
+    this.repLeft--;
+    if (this.repLeft <= 0) { this.idx++; this.repLeft = this.opts.repeat || 1; }
+    this.start();
+  },
+  stop() { this.active = false; clearTimeout(this.timer); try { this.audio.pause(); } catch (e) {} Voice.stop(); }
+};
+
+/* ---------------- Mic practice (SpeechRecognition) ---------------- */
+function normArabic(s) {
+  return String(s).replace(/[ً-ٰٟۖ-ۭـ‍]/g, "")
+    .replace(/[أإآٱ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/[^ء-ي]/g, "");
+}
+function similarity(a, b) {
+  if (!a.length && !b.length) return 1;
+  const m = a.length, n = b.length, d = Array.from({ length: m + 1 }, (_, i) => [i, ...Array(n).fill(0)]);
+  for (let j = 1; j <= n; j++) d[0][j] = j;
+  for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++)
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return 1 - d[m][n] / Math.max(m, n);
+}
+/* Android app: map the native SpeechRecognizer bridge onto the Web Speech API shape */
+if (!window.SpeechRecognition && !window.webkitSpeechRecognition && window.AndroidSTT) {
+  window.SpeechRecognition = function () {
+    const self = this; this.lang = "ar-SA";
+    const end = () => { self.onend && self.onend(); };
+    this.start = () => {
+      window.__stt = {
+        result: arr => { self.onresult && self.onresult({ results: [arr.map(t => ({ transcript: t }))] }); end(); },
+        error: code => { self.onerror && self.onerror({ error: code }); end(); }
+      };
+      window.AndroidSTT.start(self.lang);
+    };
+    this.stop = () => window.AndroidSTT.stop();
+    this.abort = () => window.AndroidSTT.stop();
+  };
+}
+function practiceSpeaking(target, label = "") {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) {
+    modal(`<div style="font-size:3rem">🎤</div><h2>Practice Speaking</h2>
+      <p>This browser can't listen to your voice yet — that's okay!</p>
+      <p class="ar" style="font-size:2.4rem">${esc(target)}</p>
+      <p class="muted">Say it out loud to a parent or teacher, or try Google Chrome on Android or a computer.</p>
+      <button class="btn pri" data-close>Okay 👍</button>`);
+    return;
+  }
+  Player.stop(); Voice.stop();
+  const rec = new SR(); rec.lang = "ar-SA"; rec.interimResults = false; rec.maxAlternatives = 5;
+  const m = modal(`<h2>🎤 Your turn!</h2><p class="muted">Say this clearly:</p>
+    <p class="ar" style="font-size:2.6rem">${esc(target)}</p>${label ? `<p class="muted"><i>${esc(label)}</i></p>` : ""}
+    <div class="mic-ring">🎙️</div><p id="micMsg" class="muted">Listening…</p>
+    <div class="row center"><button class="btn" id="micStop">Stop</button></div>`, () => { try { rec.abort(); } catch (e) {} });
+  const msg = $("#micMsg", m);
+  let got = false;
+  rec.onresult = e => {
+    got = true;
+    const alts = [...e.results[0]].map(r => r.transcript);
+    const best = Math.max(...alts.map(t => similarity(normArabic(t), normArabic(target))));
+    $(".mic-ring", m).style.animation = "none";
+    if (best >= 0.6) { Sfx.chime(); addStars(1); msg.innerHTML = `<b style="color:var(--ok)">MashaAllah, that sounded great! ⭐</b>`; Voice.say("Great speaking!", true); }
+    else { Sfx.soft(); msg.innerHTML = `<b style="color:var(--try)">Almost! Listen again and give it another try 💛</b><br><span class="muted">I heard: <span class="ar">${esc(alts[0] || "…")}</span></span>`; }
+  };
+  rec.onerror = ev => { msg.textContent = ev.error === "not-allowed" ? "Please allow the microphone to practise speaking." : "I couldn't hear you — tap 🎤 and try again!"; };
+  rec.onend = () => { if (!got && msg.textContent === "Listening…") msg.textContent = "I couldn't hear you — tap 🎤 and try again!"; $(".mic-ring", m).style.animation = "none"; };
+  $("#micStop", m).onclick = () => { try { rec.stop(); } catch (e) {} };
+  try { rec.start(); } catch (e) { msg.textContent = "The microphone is busy — please try again."; }
+}
+
+/* ---------------- UI helpers ---------------- */
+let toastTimer;
+function toast(text, ms = 2800) {
+  let t = $(".toast"); if (!t) { t = document.createElement("div"); t.className = "toast"; document.body.appendChild(t); }
+  t.textContent = text; t.classList.remove("hidden");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.add("hidden"), ms);
+}
+function modal(html, onClose) {
+  const o = document.createElement("div"); o.className = "overlay";
+  o.innerHTML = `<div class="modal" role="dialog" aria-modal="true">${html}</div>`;
+  const close = () => { o.remove(); onClose && onClose(); };
+  o.addEventListener("click", e => { if (e.target === o || e.target.closest("[data-close]")) close(); });
+  document.body.appendChild(o); o.close = close;
+  return o;
+}
+function confetti(n = 26) {
+  const bits = ["⭐", "🌙", "✨", "🎉", "💛", "🟢", "🔷"];
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement("span"); s.className = "confetti"; s.textContent = pick(bits);
+    s.style.left = Math.random() * 100 + "vw"; s.style.animationDuration = 1.6 + Math.random() * 1.6 + "s";
+    document.body.appendChild(s); setTimeout(() => s.remove(), 3400);
+  }
+}
+const listenBtn = (attrs, label = "🔊 Listen") => `<button class="btn sm blue listen" ${attrs}>${label}</button>`;
+const micBtn = attrs => `<button class="btn sm" ${attrs} title="Practice speaking">🎤 Practise</button>`;
+function bar(p) { return `<div class="bar"><i style="width:${Math.round(p * 100)}%"></i></div>`; }
+
+/* Delegated click handlers for data-say / data-mic attributes */
+document.addEventListener("click", e => {
+  const s = e.target.closest("[data-say]");
+  if (s) { Player.stop(); Voice.speak(s.dataset.say, s.dataset.lang || "ar"); return; }
+  const m = e.target.closest("[data-mic]");
+  if (m) practiceSpeaking(m.dataset.mic, m.dataset.label || "");
+});
+
+/* ---------------- Reusable quiz engine ----------------
+   question = { prompt, ar?, sub?, say?:{t,l}, autoSay?, hint, options:[{html, correct}] }
+   opts = { next(): question|null, mode:'practice'|'placement', onCorrect(q, firstTry), onAnswer(q, correct), onDone(), counter() } */
+function Quiz(root, opts) {
+  let q, tries = 0, locked = false, n = 0;
+  function show() {
+    q = opts.next(n);
+    if (!q) { opts.onDone && opts.onDone(); return; }
+    tries = 0; locked = false; n++;
+    root.innerHTML = `<div class="qbox">
+      ${opts.counter ? `<div class="row center" style="gap:8px"><span class="pill">${opts.counter(n)}</span></div>` : ""}
+      <div class="qprompt">${q.prompt}</div>
+      ${q.ar ? `<div class="qar ar">${q.ar}</div>` : ""}
+      ${q.sub ? `<div class="muted">${q.sub}</div>` : ""}
+      <div class="row center" style="margin-top:6px">
+        ${q.say ? `<button class="btn sm blue" data-act="say">🔊 Listen</button>` : ""}
+        ${q.hint ? `<button class="btn sm" data-act="hint">💡 Spoken Hint</button>` : ""}
+      </div>
+      <div class="opts">${q.options.map((o, i) => `<button class="opt" data-i="${i}">${o.html}</button>`).join("")}</div>
+      <div class="feedback" aria-live="polite"></div></div>`;
+    $("[data-act=say]", root) && ($("[data-act=say]", root).onclick = () => Voice.speak(q.say.t, q.say.l || "ar"));
+    $("[data-act=hint]", root) && ($("[data-act=hint]", root).onclick = () => { Voice.say(q.hint); fb("try", "💡 " + q.hint); });
+    $$(".opt", root).forEach(b => b.onclick = () => answer(+b.dataset.i, b));
+    if (q.say && q.autoSay) setTimeout(() => Voice.speak(q.say.t, q.say.l || "ar", true), 300);
+  }
+  function fb(cls, text) { const f = $(".feedback", root); f.className = "feedback " + cls; f.textContent = text; }
+  function answer(i, btn) {
+    if (locked) return;
+    const ok = q.options[i].correct;
+    opts.onAnswer && opts.onAnswer(q, ok);
+    if (opts.mode === "placement") { locked = true; btn.classList.add("good"); Sfx.pop(); setTimeout(show, 450); return; }
+    if (ok) {
+      locked = true; btn.classList.add("good", "popin"); Sfx.chime();
+      const msg = pick(PRAISE); fb("good", msg + (tries === 0 ? "  +1 ⭐" : ""));
+      if (tries === 0) addStars(1);
+      opts.onCorrect && opts.onCorrect(q, tries === 0);
+      Voice.say(msg.replace(/[^\w\s!]/g, ""), true);
+      setTimeout(show, 1100);
+    } else {
+      tries++; btn.classList.add("nope"); btn.disabled = true; Sfx.soft();
+      fb("try", TRY_AGAIN + (q.hint && tries > 1 ? "  💡 " + q.hint : ""));
+      Voice.say("Almost! Listen again and give it another try.", true);
+    }
+  }
+  show();
+  return { restart: () => { n = 0; show(); } };
+}
+
+/* ---------------- Question generators (shared by games, checks & Daily Mission) ---------------- */
+const Gen = {
+  letterByName() {
+    const L = pick(LETTERS), opts = shuffle([L, ...sample(LETTERS, 3, L)]);
+    return { prompt: `Find the letter <b>${L.name}</b>`, say: { t: L.arName }, autoSay: true,
+      hint: `${L.name} makes the sound "${L.s}", as in ${L.wordTr}, which means ${L.meaning}.`,
+      options: opts.map(o => ({ html: `<span class="ar">${o.c}</span>`, correct: o === L })) };
+  },
+  letterForm() {
+    const L = pick(LETTERS.filter(x => !NON_JOINERS.includes(x.c))), f = letterForms(L.c), shape = pick(["beginning", "middle", "end"]);
+    const opts = shuffle([L, ...sample(LETTERS, 3, L)]);
+    return { prompt: `Which letter is hiding in this <b>${shape}</b> shape?`, ar: f[shape], say: { t: L.arName },
+      hint: `It's the letter ${L.name}. Look for its dots and its body shape.`,
+      options: opts.map(o => ({ html: `<span class="ar">${o.c}</span>`, correct: o === L })) };
+  },
+  letterSound() {
+    const L = pick(LETTERS), opts = shuffle([L, ...sample(LETTERS, 3, L)]);
+    return { prompt: `What sound does this letter make?`, ar: L.c, say: { t: L.arName },
+      hint: `This is ${L.name}. Its sound starts the word ${L.wordTr}.`,
+      options: opts.map(o => ({ html: `“${o.s}”`, correct: o === L })) };
+  },
+  vowel() {
+    const L = pick(LETTERS.slice(1)), V = pick(CATCH_VOWELS.slice(0, 5));
+    const others = shuffle(CATCH_VOWELS.slice(0, 5).filter(v => v !== V)).slice(0, 3);
+    return { prompt: "How do you read this?", ar: L.c + V.m, say: { t: L.c + V.m },
+      hint: `Look at the mark: it says "${V.t}". So ${L.name} becomes "${L.s + V.t}".`,
+      options: shuffle([V, ...others]).map(v => ({ html: `${L.s}${v.t}`, correct: v === V })) };
+  },
+  wordMeaning() {
+    const W = pick(WORDS), opts = shuffle([W, ...sample(WORDS, 3, W)]);
+    return { prompt: "What does this word mean?", ar: W.ar, say: { t: W.ar }, sub: Store.settings.translit ? `<i>${W.tr}</i>` : "",
+      hint: `Read it slowly: ${W.tr}.`, options: opts.map(o => ({ html: `${o.emoji} ${o.en}`, correct: o === W })) };
+  },
+  soundToWord() {
+    const W = pick(WORDS), opts = shuffle([W, ...sample(WORDS, 3, W)]);
+    return { prompt: `Tap the word that says <b>${W.tr}</b> ${W.emoji}`, say: { t: W.ar }, autoSay: true,
+      hint: `It means ${W.en}. Listen to the first letter.`, options: opts.map(o => ({ html: `<span class="ar">${o.ar}</span>`, correct: o === W })) };
+  },
+  sentenceMeaning() {
+    const S = pick(SENTENCES), opts = shuffle([S, ...sample(SENTENCES, 3, S)]);
+    return { prompt: "What does this mean?", ar: S.ar, say: { t: S.ar }, hint: S.words.map(w => `${w[1]} means ${w[2]}`).join(", "),
+      options: opts.map(o => ({ html: o.en, correct: o === S })) };
+  },
+  tajweed() {
+    const R = pick(TAJWEED), ex = pick(R.ex), opts = shuffle([R, ...sample(TAJWEED, 3, R)]);
+    return { prompt: "Which Tajweed rule is on the <span style='color:var(--hl)'>red</span> part?", ar: tjHTML(ex.p), say: { t: ex.p.join("") },
+      sub: Store.settings.translit ? `<i>${ex.tr}</i>` : "", hint: ex.note + ".",
+      options: opts.map(o => ({ html: `${o.emoji} ${o.name}`, correct: o === R })) };
+  },
+  vocab() {
+    const V = pick(VOCAB), opts = shuffle([V, ...sample(VOCAB, 3, V)]);
+    return { prompt: "This Quran word means…", ar: V.ar, say: { t: V.ar }, sub: Store.settings.translit ? `<i>${V.tr}</i>` : "",
+      hint: `It is read ${V.tr}.`, options: opts.map(o => ({ html: `${o.emoji} ${o.en}`, correct: o === V })) };
+  },
+  nextAyah() {
+    const n = pick(STARTER_SURAHS.filter(s => s !== 109 && OFFLINE_SURAHS[s].length >= 4)), A = OFFLINE_SURAHS[n], i = Math.floor(Math.random() * (A.length - 1));
+    const right = A[i + 1], pool = shuffle(A.filter((x, k) => k !== i + 1 && k !== i && x[0] !== right[0])).slice(0, 2);
+    return { prompt: `Surah ${SURAHS[n - 1].en}: which ayah comes next?`, ar: A[i][0], say: { t: A[i][0] },
+      hint: `The next ayah begins with ${right[1].split(" ").slice(0, 2).join(" ")}…`,
+      options: shuffle([right, ...pool]).map(o => ({ html: `<span class="ar" style="font-size:1.5rem">${o[0]}</span>`, correct: o === right })) };
+  }
+};
+function tjHTML(p) { return `${esc(p[0])}<span class="tj">${esc(p[1])}</span>${esc(p[2])}`; }
+/* =====================================================================
+   VIEWS — top bar, router, home map, 7 levels, Surah reader,
+   Find My Level, Daily Mission, badges, settings, profiles
+   ===================================================================== */
+
+const app = $("#app");
+let cleanups = [];
+const onLeave = fn => cleanups.push(fn);
+const S = () => Store.settings;
+const cap = s => s[0].toUpperCase() + s.slice(1);
+
+/* ---------------- Top bar ---------------- */
+function renderTopbar() {
+  const p = Store.profile, night = S().theme === "night";
+  $("#topbar").innerHTML = `
+    <a class="brand" href="#/"><div class="logo">🌙</div><span>Quran &amp; Arabic Quest</span></a>
+    ${p ? `<a class="chip" href="#/profiles" title="Switch child">${p.avatar} <span class="pname">${esc(p.name)}</span></a>
+      <a class="chip" href="#/badges" title="Stars">⭐ <b id="starCount">${p.stars}</b></a>
+      <a class="chip" href="#/badges" title="Day streak">🔥 ${p.streak}</a>` : ""}
+    <button class="iconbtn" id="themeBtn" title="Day / Calm Night mode">${night ? "☀️" : "🌙"}</button>
+    <a class="iconbtn" href="#/settings" title="Settings">⚙️</a>`;
+  $("#themeBtn").onclick = () => { S().theme = night ? "day" : "night"; applyTheme(); Store.save(); renderTopbar(); };
+}
+function applyTheme() { document.body.classList.toggle("night", S().theme === "night"); }
+
+/* ---------------- Router ---------------- */
+const ROUTES = [
+  [/^#?\/?$/, () => viewHome()],
+  [/^#\/level\/([1-7])(?:\/(\w+))?$/, (n, tab) => viewLevel(+n, tab)],
+  [/^#\/surah\/(\d{1,3})(?:\/([67]))?$/, (n, from) => viewSurah(+n, +(from || 7))],
+  [/^#\/check$/, () => viewCheck()],
+  [/^#\/daily$/, () => viewDaily()],
+  [/^#\/badges$/, () => viewBadges()],
+  [/^#\/settings$/, () => viewSettings()],
+  [/^#\/profiles$/, () => viewProfiles()]
+];
+function router() {
+  cleanups.forEach(f => f()); cleanups = [];
+  Player.stop(); Voice.stop(); $$(".overlay").forEach(o => o.remove());
+  const h = location.hash || "#/";
+  if (!Store.profile && h !== "#/profiles") { location.hash = "#/profiles"; return; }
+  const r = ROUTES.find(([re]) => re.test(h));
+  if (r) { const m = h.match(r[0]); r[1](...m.slice(1)); } else viewHome();
+  window.scrollTo(0, 0);
+}
+
+/* ---------------- Home: level roadmap ---------------- */
+function viewHome() {
+  const p = Store.profile;
+  app.innerHTML = `
+  <section class="card hero">
+    <h1>As-salāmu ʿalaykum, ${esc(p.name)}! ${p.avatar}</h1>
+    <p>Pick any island on your Quest Map — start from zero or jump straight to your level. Every mission earns ⭐ stars!</p>
+    <div class="row">
+      <a class="btn pri" href="#/level/${p.currentLevel}">▶️ Continue Level ${p.currentLevel}</a>
+      <a class="btn sun" href="#/daily">🎯 Daily Mission</a>
+      <a class="btn" href="#/check">🧭 Find My Level</a>
+      <a class="btn" href="#/badges">🏅 Badges (${p.badges.length})</a>
+    </div>
+  </section>
+  <h2>🗺️ Your Quest Map</h2>
+  <p class="muted">All 7 levels are open. Lower levels are always there for quick review.</p>
+  <div class="road">${LEVELS.map(L => {
+    const pr = levelProgress(L.n);
+    return `<a class="island" href="#/level/${L.n}" style="border-color:${L.color}55">
+      ${p.currentLevel === L.n ? `<span class="here">📍 You are here</span>` : ""}
+      ${p.recommended === L.n && p.currentLevel !== L.n ? `<span class="rec">⭐ Recommended</span>` : ""}
+      <div class="num" style="background:${L.color}">${pr >= 1 ? "🏆" : L.icon}</div>
+      <div style="flex:1"><div class="t">Level ${L.n}: ${L.title}</div><div class="s">${L.sub}</div>
+        <div style="margin-top:6px">${bar(pr)}</div><div class="s">${Math.round(pr * 100)}% complete</div></div></a>`;
+  }).join("")}</div>`;
+}
+
+/* ---------------- Level shell ---------------- */
+const LEVEL_TABS = {
+  1: [["learn", "🔤 Letters"], ["hunt", "🎯 Letter & Sound Hunter"]],
+  2: [["learn", "✏️ Vowel Signs"], ["catch", "🫧 Vowel Catcher"]],
+  3: [["build", "🧱 Word Builder"], ["match", "🔊 Sound-to-Word"]],
+  4: [["learn", "📜 Sentences"], ["scramble", "🧩 Sentence Scramble"]],
+  5: [["learn", "🎙️ Tajweed Lessons"], ["quiz", "🔍 Spot the Rule"]],
+  6: [["surahs", "🏰 Starter Surahs"], ["next", "🧠 What Comes Next?"]],
+  7: [["explore", "📚 All 114 Surahs"], ["cards", "🃏 Vocab Cards"], ["daily", "🎯 Daily Revision"]]
+};
+const LEVEL_VIEWS = {};
+
+function viewLevel(n, tab) {
+  const p = Store.profile, L = LEVELS[n - 1], tabs = LEVEL_TABS[n];
+  tab = tabs.some(t => t[0] === tab) ? tab : tabs[0][0];
+  if (p.currentLevel !== n) { p.currentLevel = n; Store.save(); }
+  const pr = levelProgress(n);
+  app.innerHTML = `
+  <div class="row" style="margin-top:12px"><a class="btn sm" href="#/">🗺️ Map</a>
+    ${n > 1 ? `<a class="btn sm" href="#/level/${n - 1}">◀ Level ${n - 1}</a>` : ""}
+    ${n < 7 ? `<a class="btn sm" href="#/level/${n + 1}">Level ${n + 1} ▶</a>` : ""}</div>
+  <section class="card lvhead" style="background:${L.color}">
+    <div class="big">${L.icon}</div>
+    <div style="flex:1"><div style="font-weight:800;opacity:.9">LEVEL ${n}</div><h1>${L.title}</h1>
+      <div style="opacity:.95">${L.sub}</div></div>
+    <div style="text-align:center;font-weight:800"><div style="font-size:1.6rem">${Math.round(pr * 100)}%</div>done</div>
+  </section>
+  <details class="card" style="padding:12px 18px"><summary style="font-weight:800;cursor:pointer">🎯 Level missions</summary>
+    <ul class="missions">${MISSIONS[n].map(m => { const c = Math.min(count(m.k), m.t);
+      return `<li>${c >= m.t ? "✅" : "⬜"} <span style="flex:1">${m.label}</span>${bar(c / m.t)}<b>${c}/${m.t}</b></li>`; }).join("")}</ul></details>
+  <nav class="tabs">${tabs.map(t => `<a href="#/level/${n}/${t[0]}" class="${t[0] === tab ? "on" : ""}">${t[1]}</a>`).join("")}</nav>
+  <div id="lv"></div>`;
+  LEVEL_VIEWS[n](tab, $("#lv"));
+}
+
+/* ---------------- Level 1: Alphabet Island ---------------- */
+LEVEL_VIEWS[1] = (tab, el) => {
+  if (tab === "hunt") {
+    el.innerHTML = `<div class="card"><h2>🎯 Letter & Sound Hunter</h2>
+      <p class="muted">Listen, look and catch the right letter. Every first-try catch earns a ⭐.</p><div id="q"></div></div>`;
+    Quiz($("#q"), { mode: "practice", next: () => pick([Gen.letterByName, Gen.letterForm, Gen.letterSound])(),
+      onCorrect: () => inc("l1_game"), counter: () => `Caught so far: ${count("l1_game")} 🎯` });
+    return;
+  }
+  let cur = LETTERS.findIndex(l => !hasSeen("l1_seen", l.i)); if (cur < 0) cur = 0;
+  const draw = () => {
+    const L = LETTERS[cur], f = letterForms(L.c), sound = L.c === "ا" ? "أَ" : L.c + "َ";
+    markSeen("l1_seen", L.i);
+    el.innerHTML = `<div class="card">
+      <div class="row" style="justify-content:space-between"><button class="btn sm" data-nav="-1">◀ Prev</button>
+        <span class="pill">Letter ${cur + 1} of 28</span><button class="btn sm" data-nav="1">Next ▶</button></div>
+      <div class="letter-hero ar">${L.c}</div>
+      <h2 style="text-align:center">${L.name} · <span class="ar">${L.arName}</span></h2>
+      <p style="text-align:center;margin:0">It makes the sound <b>“${L.s}”</b></p>
+      <div class="row center" style="margin:10px 0">
+        ${listenBtn(`data-say="${esc(L.arName)}"`, "🔊 Name")} ${listenBtn(`data-say="${esc(sound)}"`, "🔊 Sound")}
+        ${micBtn(`data-mic="${esc(L.arName)}" data-label="${esc(L.name)}"`)}</div>
+      <h3>✨ The 4 shapes of ${L.name}</h3>
+      <div class="forms">${["isolated", "beginning", "middle", "end"].map(k =>
+        `<button class="tile" data-say="${esc(L.arName)}"><span class="ar">${f[k]}</span><small>${cap(k)}</small></button>`).join("")}</div>
+      ${NON_JOINERS.includes(L.c) ? `<p class="muted" style="text-align:center">💡 ${L.name} never joins to the letter after it, so its Beginning shape looks like its Isolated shape.</p>` : ""}
+      <div class="example"><span class="emo">${L.emoji}</span><span class="ar">${L.word}</span>
+        <span>${S().translit ? `<i>${L.wordTr}</i> — ` : ""}${L.meaning}</span>
+        <button class="btn sm blue" data-say="${esc(L.word)}">🔊</button></div></div>
+      <h3>All 28 letters <span class="muted" style="font-size:.9rem">(${count("l1_seen")}/28 met)</span></h3>
+      <div class="grid" style="direction:rtl">${LETTERS.map(x => `<button class="tile ${x.i === cur ? "sel" : ""}" data-l="${x.i}">
+        ${hasSeen("l1_seen", x.i) ? `<span class="tick">✅</span>` : ""}<span class="ar">${x.c}</span><small>${x.name.split(" ")[0]}</small></button>`).join("")}</div>
+      <div class="row center" style="margin-top:16px"><a class="btn pri" href="#/level/1/hunt">🎯 Play Letter & Sound Hunter</a></div>`;
+    $$("[data-nav]", el).forEach(b => b.onclick = () => { cur = (cur + +b.dataset.nav + 28) % 28; draw(); });
+    $$("[data-l]", el).forEach(b => b.onclick = () => { cur = +b.dataset.l; draw(); el.scrollIntoView({ behavior: "smooth" }); Voice.speak(LETTERS[cur].arName, "ar", true); });
+  };
+  draw();
+};
+
+/* ---------------- Level 2: Vowel Valley ---------------- */
+LEVEL_VIEWS[2] = (tab, el) => {
+  if (tab === "catch") return vowelCatcher(el);
+  let cur = 0;
+  const draw = () => {
+    const V = VOWELS[cur]; markSeen("l2_seen", V.id);
+    el.innerHTML = `<div class="grid wide">${VOWELS.map((v, i) => `<button class="tile ${i === cur ? "sel" : ""}" data-v="${i}">
+        ${hasSeen("l2_seen", v.id) ? `<span class="tick">✅</span>` : ""}<span class="ar">${v.demo[0][0]}</span><small>${v.name}</small></button>`).join("")}</div>
+      <div class="card"><div class="row" style="gap:16px">
+        <div class="ar" style="font-size:4.5rem;line-height:1.4">${V.id === "madd" ? "ا و ي" : "◌" + V.mark}</div>
+        <div style="flex:1;min-width:200px"><h2>${V.name} · <span class="ar">${V.ar}</span></h2><p>${V.desc}</p></div></div>
+        <div class="row center">${V.demo.map(d => `<button class="chipword" data-say="${esc(d[0])}"><div class="ar">${d[0]}</div><div class="tr">${d[1]}</div></button>`).join("")}</div>
+        <h3 style="margin-top:16px">👆 Tap any letter to hear it with ${V.name}</h3>
+        <div class="grid" style="direction:rtl">${LETTERS.slice(1).map(L => `<button class="tile" data-say="${esc(V.make(L))}">
+          <span class="ar">${V.make(L)}</span>${S().translit ? `<small>${V.tr(L)}</small>` : ""}</button>`).join("")}</div></div>
+      <div class="row center"><a class="btn pri" href="#/level/2/catch">🫧 Play Vowel Catcher</a></div>`;
+    $$("[data-v]", el).forEach(b => b.onclick = () => { cur = +b.dataset.v; draw(); });
+  };
+  draw();
+};
+
+function vowelCatcher(el) {
+  el.innerHTML = `<div class="card"><h2>🫧 Vowel Catcher</h2>
+    <p class="muted">Pop the bubble that matches the sound! Bubbles keep floating, so take your time.</p>
+    <div class="row center"><span class="qprompt">Catch: <span id="target" style="color:var(--pri);font-size:1.6rem"></span></span>
+      <button class="btn sm blue" id="say">🔊 Listen</button><button class="btn sm" id="hint">💡 Spoken Hint</button>
+      <span class="pill">Caught: <b id="caught">${count("l2_game")}</b></span></div>
+    <div class="pond" id="pond" style="margin-top:12px"></div><div class="feedback" id="fb"></div></div>`;
+  let target, tries;
+  const fb = (cls, t) => { const f = $("#fb"); f.className = "feedback " + cls; f.textContent = t; };
+  function round() {
+    tries = 0;
+    const L = pick(LETTERS.slice(1)), V = pick(CATCH_VOWELS);
+    target = { ar: L.c + V.m, tr: L.s + V.t, L, V };
+    const pool = [];
+    shuffle(CATCH_VOWELS.filter(v => v !== V)).slice(0, 2).forEach(v => pool.push(L.c + v.m));
+    pool.push(pick(LETTERS.slice(1).filter(x => x !== L)).c + V.m);
+    const items = shuffle([target.ar, ...pool]);
+    $("#target").textContent = target.tr;
+    $("#pond").innerHTML = items.map((a, i) => `<button class="bubble" data-a="${esc(a)}" style="left:${4 + i * 24}%;
+      animation-duration:${8 + Math.random() * 3}s;animation-delay:-${Math.random() * 6}s"><span class="ar">${a}</span></button>`).join("");
+    $$(".bubble").forEach(b => b.onclick = () => tap(b));
+    Voice.speak(target.ar, "ar", true); fb("", "");
+  }
+  function tap(b) {
+    if (b.dataset.a === target.ar) {
+      const r = b.getBoundingClientRect(), pr = $("#pond").getBoundingClientRect(); b.style.bottom = "auto"; b.style.top = (r.top - pr.top) + "px"; b.classList.add("popped"); b.disabled = true; Sfx.pop(); Sfx.chime();
+      if (tries === 0) addStars(1);
+      inc("l2_game"); $("#caught").textContent = count("l2_game");
+      fb("good", pick(PRAISE)); setTimeout(round, 800);
+    } else {
+      tries++; Sfx.soft(); b.style.animationPlayState = "paused"; setTimeout(() => b.style.animationPlayState = "", 500);
+      fb("try", TRY_AGAIN); Voice.say("Almost! Listen again and give it another try.", true);
+    }
+  }
+  $("#say").onclick = () => Voice.speak(target.ar);
+  $("#hint").onclick = () => { const h = `Look for ${target.L.name} with the ${target.V.t} sound: ${target.tr}.`; Voice.say(h); fb("try", "💡 " + h); };
+  round();
+}
+
+/* ---------------- Level 3: Word & Qaida Bridge ---------------- */
+LEVEL_VIEWS[3] = (tab, el) => {
+  if (tab === "match") {
+    el.innerHTML = `<div class="card"><h2>🔊 Sound-to-Word Match</h2><p class="muted">Listen to the word (or read it) and tap the right one.</p><div id="q"></div></div>`;
+    Quiz($("#q"), { mode: "practice", next: () => pick([Gen.soundToWord, Gen.soundToWord, Gen.wordMeaning])(),
+      onCorrect: () => inc("l3_match"), counter: () => `Matched: ${count("l3_match")} 🔗` });
+    return;
+  }
+  let wi = WORDS.findIndex(w => !hasSeen("l3_built", w.i)); if (wi < 0) wi = Math.floor(Math.random() * WORDS.length);
+  let built, tiles, tries;
+  const draw = () => {
+    const W = WORDS[wi]; built = []; tries = 0;
+    tiles = shuffle(W.tiles.map((t, i) => ({ t, i })));
+    el.innerHTML = `<div class="card"><h2>🧱 Word Builder</h2>
+      <p class="muted">Arabic reads from <b>right ➜ left</b>. Tap the pieces in order and watch them join into one word!</p>
+      <div class="example"><span class="emo">${W.emoji}</span><b>${W.en}</b>${S().translit ? `<i>· ${W.tr}</i>` : ""}
+        <button class="btn sm blue" data-say="${esc(W.ar)}">🔊 Listen</button><button class="btn sm" id="hint">💡 Spoken Hint</button></div>
+      <div class="built ar" id="built"><span class="muted" style="font-size:1.2rem;font-family:var(--ui)">Your word appears here</span></div>
+      <div class="slots" id="tiles">${tiles.map((x, k) => `<button class="chipword" data-k="${k}"><div class="ar">${x.t}</div></button>`).join("")}</div>
+      <div class="feedback" id="fb"></div>
+      <div class="row center"><button class="btn sm" id="undo">↩️ Undo</button><button class="btn sm" id="next">Next word ▶</button>
+        ${micBtn(`data-mic="${esc(W.ar)}" data-label="${esc(W.tr)}"`)}</div></div>
+      <h3>Words built: ${count("l3_built")}/${WORDS.length}</h3>
+      <div class="grid wide">${WORDS.map(w => `<button class="tile ${w.i === wi ? "sel" : ""}" data-w="${w.i}">${hasSeen("l3_built", w.i) ? `<span class="tick">✅</span>` : ""}
+        <span class="ar">${w.ar}</span><small>${w.emoji} ${w.en}</small></button>`).join("")}</div>`;
+    const fb = (c, t) => { const f = $("#fb"); f.className = "feedback " + c; f.textContent = t; };
+    const show = () => { $("#built").innerHTML = built.length ? built.join("") : `<span class="muted" style="font-size:1.2rem;font-family:var(--ui)">Your word appears here</span>`; };
+    $$("[data-k]", el).forEach(b => b.onclick = () => {
+      const x = tiles[+b.dataset.k];
+      if (x.t === W.tiles[built.length]) {
+        built.push(x.t); b.classList.add("used"); Sfx.pop(); show(); fb("", "");
+        if (built.length === W.tiles.length) {
+          Sfx.chime(); confetti(14); markSeen("l3_built", W.i); addStars(tries === 0 ? 2 : 1);
+          fb("good", `${pick(PRAISE)} You built “${W.tr}” — ${W.en}!`); $("#built").classList.add("popin");
+          setTimeout(() => Voice.speak(W.ar, "ar", true), 300);
+        }
+      } else { tries++; Sfx.soft(); b.classList.add("nope"); setTimeout(() => b.classList.remove("nope"), 400); fb("try", TRY_AGAIN); Voice.say("Almost! Start from the right side. Give it another try.", true); }
+    });
+    $("#undo").onclick = () => { if (!built.length || built.length === W.tiles.length) return; const last = built.pop();
+      const k = tiles.findIndex((x, i) => x.t === last && $(`[data-k="${i}"]`).classList.contains("used")); if (k >= 0) $(`[data-k="${k}"]`).classList.remove("used"); show(); };
+    $("#next").onclick = () => { wi = (wi + 1) % WORDS.length; draw(); };
+    $("#hint").onclick = () => { const h = `The word is ${W.tr}, which means ${W.en}. Start with the piece on the right.`; Voice.say(h); fb("try", "💡 " + h); };
+    $$("[data-w]", el).forEach(b => b.onclick = () => { wi = +b.dataset.w; draw(); });
+  };
+  draw();
+};
+
+/* ---------------- Level 4: Sentence & Phrase Builder ---------------- */
+LEVEL_VIEWS[4] = (tab, el) => {
+  if (tab === "scramble") return sentenceScramble(el);
+  let cur = 0;
+  const draw = () => {
+    const s = SENTENCES[cur]; markSeen("l4_seen", s.i);
+    el.innerHTML = `<div class="card"><div class="row" style="justify-content:space-between"><span class="pill">${s.src}</span>
+        <span class="pill">${cur + 1} / ${SENTENCES.length}</span></div>
+      <p class="ar" style="font-size:2.7rem;text-align:center;margin:10px 0">${s.ar}</p>
+      ${S().translation ? `<p style="text-align:center;font-weight:800">“${s.en}”</p>` : ""}
+      <div class="row center">${listenBtn(`data-say="${esc(s.ar)}"`)} ${micBtn(`data-mic="${esc(s.ar)}" data-label="${esc(s.en)}"`)}</div>
+      <h3>🔎 Word by word <span class="muted" style="font-size:.9rem">(tap a word to hear it)</span></h3>
+      <div class="row center" style="direction:rtl">${s.words.map(w => `<button class="chipword" data-say="${esc(w[0])}"><div class="ar">${w[0]}</div>
+        ${S().translit ? `<div class="tr">${w[1]}</div>` : ""}${S().translation ? `<div class="en">${w[2]}</div>` : ""}</button>`).join("")}</div>
+      <div class="row" style="justify-content:space-between;margin-top:14px"><button class="btn sm" data-nav="-1">◀ Prev</button>
+        <button class="btn sm" data-nav="1">Next ▶</button></div></div>
+      <div class="grid cards">${SENTENCES.map(x => `<button class="scard" data-s="${x.i}">${hasSeen("l4_seen", x.i) ? "✅" : "📜"}
+        <span class="ar" style="font-size:1.4rem">${x.ar}</span></button>`).join("")}</div>
+      <div class="row center" style="margin-top:14px"><a class="btn pri" href="#/level/4/scramble">🧩 Play Sentence Scramble</a></div>`;
+    $$("[data-nav]", el).forEach(b => b.onclick = () => { cur = (cur + +b.dataset.nav + SENTENCES.length) % SENTENCES.length; draw(); });
+    $$("[data-s]", el).forEach(b => b.onclick = () => { cur = +b.dataset.s; draw(); window.scrollTo({ top: el.offsetTop - 80, behavior: "smooth" }); });
+  };
+  draw();
+};
+
+function sentenceScramble(el) {
+  const round = () => {
+    const s = pick(SENTENCES), chips = shuffle(s.words.map((w, i) => ({ w, i })));
+    let placed = [], tries = 0;
+    el.innerHTML = `<div class="card"><h2>🧩 Sentence Scramble</h2>
+      <p class="muted">Tap the words in the right order. The sentence builds from <b>right ➜ left</b>.</p>
+      <p style="text-align:center;font-weight:800">${S().translation ? `Build: “${s.en}”` : "Listen and build the sentence"}</p>
+      <div class="row center">${listenBtn(`data-say="${esc(s.ar)}"`)}<button class="btn sm" id="hint">💡 Spoken Hint</button>
+        <span class="pill">Solved: ${count("l4_scramble")}</span></div>
+      <div class="slots ar" id="ans" style="font-size:2.2rem"></div>
+      <div class="row center" style="direction:rtl">${chips.map((c, k) => `<button class="chipword" data-k="${k}"><div class="ar">${c.w[0]}</div>
+        ${S().translit ? `<div class="tr">${c.w[1]}</div>` : ""}</button>`).join("")}</div>
+      <div class="feedback" id="fb"></div>
+      <div class="row center"><button class="btn sm" id="new">🔀 New sentence</button></div></div>`;
+    const fb = (c, t) => { const f = $("#fb"); f.className = "feedback " + c; f.textContent = t; };
+    $$("[data-k]", el).forEach(b => b.onclick = () => {
+      const c = chips[+b.dataset.k], want = s.words[placed.length][0];
+      if (c.w[0] === want) {
+        placed.push(want); b.classList.add("used"); Sfx.pop();
+        $("#ans").innerHTML = placed.map(w => `<span class="chipword"><span class="ar">${w}</span></span>`).join("");
+        if (placed.length === s.words.length) {
+          Sfx.chime(); confetti(16); inc("l4_scramble"); addStars(tries === 0 ? 3 : 1);
+          fb("good", `${pick(PRAISE)} “${s.en}”`); setTimeout(() => Voice.speak(s.ar, "ar", true), 300);
+          setTimeout(() => { $("#new").textContent = "Next sentence ▶"; }, 100);
+        }
+      } else { tries++; Sfx.soft(); b.classList.add("nope"); setTimeout(() => b.classList.remove("nope"), 400);
+        fb("try", TRY_AGAIN); Voice.say("Almost! Give it another try.", true); }
+    });
+    $("#hint").onclick = () => { if (placed.length >= s.words.length) return; const w = s.words[placed.length];
+      const h = `The next word is ${w[1]}, which means ${w[2]}.`; Voice.say(h); fb("try", "💡 " + h); };
+    $("#new").onclick = round;
+  };
+  round();
+}
+
+/* ---------------- Level 5: Essential Tajweed Studio ---------------- */
+LEVEL_VIEWS[5] = (tab, el) => {
+  if (tab === "quiz") {
+    el.innerHTML = `<div class="card"><h2>🔍 Spot the Tajweed Rule</h2><p class="muted">Look at the red part and choose the rule. Tap 🔊 to hear the words.</p><div id="q"></div></div>`;
+    Quiz($("#q"), { mode: "practice", next: () => Gen.tajweed(), onCorrect: () => inc("l5_quiz"), counter: () => `Rules spotted: ${count("l5_quiz")} 🔍` });
+    return;
+  }
+  let cur = TAJWEED.findIndex(r => !hasSeen("l5_seen", r.id)); if (cur < 0) cur = 0;
+  const draw = () => {
+    const R = TAJWEED[cur]; markSeen("l5_seen", R.id);
+    el.innerHTML = `<div class="grid wide">${TAJWEED.map((r, i) => `<button class="tile ${i === cur ? "sel" : ""}" data-r="${i}">
+        ${hasSeen("l5_seen", r.id) ? `<span class="tick">✅</span>` : ""}<span style="font-size:1.8rem">${r.emoji}</span><small>${r.name}</small></button>`).join("")}</div>
+      <div class="card" style="border-color:${R.color}"><h2>${R.emoji} ${R.name}</h2><p style="font-size:1.08rem">${R.kid}</p>
+        <div class="row"><span class="pill">Letters</span><span class="ar" style="font-size:2rem">${R.letters}</span></div>
+        <p>💡 <b>Tip:</b> ${R.tip}</p>
+        <h3>Examples <span class="muted" style="font-size:.9rem">(the rule is <span class="tj">red</span>)</span></h3>
+        ${R.ex.map(x => `<div class="exrow"><span class="ar">${tjHTML(x.p)}</span>
+          <span style="flex:1;min-width:150px">${S().translit ? `<i>${x.tr}</i> — ` : ""}${x.note}</span>
+          <span class="row">${listenBtn(`data-say="${esc(x.p.join(""))}"`, "🔊")} ${micBtn(`data-mic="${esc(x.p.join(""))}" data-label="${esc(x.tr)}"`)}</span></div>`).join("")}
+      </div>
+      <div class="row center"><a class="btn pri" href="#/level/5/quiz">🔍 Play Spot the Tajweed Rule</a></div>`;
+    $$("[data-r]", el).forEach(b => b.onclick = () => { cur = +b.dataset.r; draw(); });
+  };
+  draw();
+};
+
+/* ---------------- Level 6: Starter Surahs & Hifz ---------------- */
+LEVEL_VIEWS[6] = (tab, el) => {
+  if (tab === "next") {
+    el.innerHTML = `<div class="card"><h2>🧠 What Comes Next?</h2><p class="muted">Read the ayah, then pick the one that comes after it.</p><div id="q"></div></div>`;
+    Quiz($("#q"), { mode: "practice", next: () => Gen.nextAyah() });
+    return;
+  }
+  el.innerHTML = `<div class="card"><h3>🏰 How to memorise like a champion</h3>
+      <ol style="margin:0;padding-left:20px"><li><b>Listen</b> to one ayah with 🔊.</li><li><b>Repeat</b> it 3× or 5× with Repeat Mode.</li>
+      <li>Turn on <b>Listen &amp; Repeat</b> and say it back in the pause.</li><li>Use <b>🙈 Memory Test</b> to hide the text and check yourself.</li>
+      <li>Solve the <b>🧩 Verse Order</b> puzzle, then tap <b>✅ Mark Memorised</b>!</li></ol></div>
+    <p class="muted">Memorised: <b>${count("mem")}</b> · Practised: <b>${count("l6_practiced")}</b></p>
+    <div class="grid cards">${STARTER_SURAHS.map(n => { const s = SURAHS[n - 1];
+      return `<a class="scard" href="#/surah/${n}/6"><div class="sn">${hasSeen("mem", n) ? "✅" : n}</div>
+        <div><b>${s.en}</b><div class="muted" style="font-size:.85rem">${s.ayahs} ayahs ${hasSeen("l6_practiced", n) ? "· practised" : ""}</div></div>
+        <span class="ar">${s.ar}</span></a>`; }).join("")}</div>`;
+};
+
+/* ---------------- Level 7: Explorer, vocab, revision ---------------- */
+LEVEL_VIEWS[7] = (tab, el) => {
+  if (tab === "cards") return flashcards(el);
+  if (tab === "daily") return dailyMission(el);
+  const f = { q: "", juz: "", type: "", len: "", sort: "num" };
+  el.innerHTML = `<div class="card"><div class="filters">
+      <input id="fq" type="search" placeholder="🔍 Search by number or name (e.g. 36, Yasin, الملك)" aria-label="Search Surahs">
+      <select id="fjuz"><option value="">All Juz</option>${Array.from({ length: 30 }, (_, i) => `<option value="${i + 1}">Juz ${i + 1}</option>`).join("")}</select>
+      <select id="ftype"><option value="">Makki &amp; Madani</option><option>Makki</option><option>Madani</option></select>
+      <select id="flen"><option value="">Any length</option><option value="s">Short (≤ 20 ayahs)</option><option value="m">Medium (21–100)</option><option value="l">Long (100+)</option></select>
+      <select id="fsort"><option value="num">Sort: Surah number</option><option value="asc">Sort: Fewest ayahs</option><option value="desc">Sort: Most ayahs</option></select>
+    </div><p class="muted" id="fcount" style="margin:8px 0 0"></p></div><div class="grid cards" id="slist"></div>`;
+  const norm = s => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const render = () => {
+    let list = SURAHS.filter(s => {
+      const q = f.q.trim();
+      if (q) {
+        if (/^\d+$/.test(q)) { if (String(s.n) !== q) return false; }
+        else if (/[؀-ۿ]/.test(q)) { if (!normArabic(s.ar).includes(normArabic(q))) return false; }
+        else if (!norm(s.en).includes(norm(q))) return false;
+      }
+      if (f.juz && !(s.juzFrom <= +f.juz && +f.juz <= s.juzTo)) return false;
+      if (f.type && s.type !== f.type) return false;
+      if (f.len === "s" && s.ayahs > 20) return false;
+      if (f.len === "m" && (s.ayahs <= 20 || s.ayahs > 100)) return false;
+      if (f.len === "l" && s.ayahs <= 100) return false;
+      return true;
+    });
+    if (f.sort === "asc") list.sort((a, b) => a.ayahs - b.ayahs || a.n - b.n);
+    if (f.sort === "desc") list.sort((a, b) => b.ayahs - a.ayahs || a.n - b.n);
+    $("#fcount").textContent = `Showing ${list.length} of 114 Surahs · Explored: ${count("l7_explored")}`;
+    $("#slist").innerHTML = list.map(s => `<a class="scard" href="#/surah/${s.n}/7"><div class="sn">${hasSeen("mem", s.n) ? "✅" : s.n}</div>
+      <div><b>${s.en}</b><div class="muted" style="font-size:.85rem">${s.ayahs} ayahs · Juz ${s.juzFrom}${s.juzTo > s.juzFrom ? "–" + s.juzTo : ""} · ${s.type}</div></div>
+      <span class="ar">${s.ar}</span></a>`).join("") || `<p class="muted">No Surahs match — try another search.</p>`;
+  };
+  [["fq", "q"], ["fjuz", "juz"], ["ftype", "type"], ["flen", "len"], ["fsort", "sort"]].forEach(([id, k]) => $("#" + id).addEventListener("input", e => { f[k] = e.target.value; render(); }));
+  render();
+};
+
+function flashcards(el) {
+  let order = shuffle(VOCAB), i = 0, flipped = false;
+  const draw = () => {
+    const v = order[i]; flipped = false;
+    el.innerHTML = `<div class="card" style="text-align:center"><h2>🃏 Quran Word Cards</h2>
+      <p class="muted">These words appear again and again in the Quran. Tap the card to flip it!</p>
+      <div class="flash" id="fc"><div class="inner">
+        <div class="face"><div class="ar">${v.ar}</div>${S().translit ? `<i class="muted">${v.tr}</i>` : ""}<small class="muted">Tap to flip</small></div>
+        <div class="face back"><div style="font-size:3rem">${v.emoji}</div><h2 style="color:#fff">${v.en}</h2><i>${v.tr}</i></div></div></div>
+      <div class="row center"><button class="btn sm" id="prev">◀</button>${listenBtn(`data-say="${esc(v.ar)}"`)}
+        ${micBtn(`data-mic="${esc(v.ar)}" data-label="${esc(v.en)}"`)}<button class="btn sm" id="nx">▶</button></div>
+      <p class="muted">Card ${i + 1} / ${order.length} · Cards flipped: ${count("l7_cards")}</p></div>`;
+    $("#fc").onclick = () => { $("#fc").classList.toggle("flip"); if (!flipped) { flipped = true; inc("l7_cards"); Sfx.pop(); if (count("l7_cards") % 5 === 0) addStars(1); } };
+    $("#prev").onclick = () => { i = (i - 1 + order.length) % order.length; draw(); };
+    $("#nx").onclick = () => { i = (i + 1) % order.length; draw(); };
+  };
+  draw();
+}
+
+/* ---------------- Daily Mission & Revision ---------------- */
+function dailyMission(el) {
+  const doneToday = hasSeen("dailyDays", todayStr());
+  el.innerHTML = `<div class="card" style="text-align:center"><div style="font-size:3.5rem">🎯</div><h2>Daily Mission & Revision</h2>
+    <p>8 quick challenges from every island — letters, vowels, words, sentences, Tajweed and Surahs — to keep your skills fresh.</p>
+    ${doneToday ? `<p class="pill" style="background:var(--okbg);color:var(--ok)">✅ Today's mission is complete! Play again for bonus stars.</p>` : ""}
+    <p class="muted">Missions finished: ${count("daily")} · 🔥 Streak: ${Store.profile.streak} day(s)</p>
+    <button class="btn pri" id="go">🚀 Start Mission</button></div>`;
+  $("#go").onclick = () => {
+    const gens = shuffle([Gen.letterByName, Gen.letterForm, Gen.vowel, Gen.wordMeaning, Gen.soundToWord, Gen.sentenceMeaning, Gen.tajweed, Gen.vocab, Gen.nextAyah]).slice(0, 8);
+    el.innerHTML = `<div class="card"><div id="q"></div></div>`;
+    Quiz($("#q"), { mode: "practice", next: n => n < gens.length ? gens[n]() : null, counter: n => `Challenge ${n} of ${gens.length}`,
+      onDone: () => {
+        inc("daily"); markSeen("dailyDays", todayStr()); addStars(5); confetti(); Sfx.fanfare();
+        Voice.say("Mission accomplished! Amazing work!", true);
+        el.innerHTML = `<div class="card" style="text-align:center"><div style="font-size:4rem">🏆</div><h2>Mission Accomplished!</h2>
+          <p>+5 bonus stars ⭐ — come back tomorrow to grow your 🔥 streak.</p>
+          <div class="row center"><button class="btn pri" id="again">🔁 Another round</button><a class="btn" href="#/">🗺️ Back to Map</a></div></div>`;
+        $("#again").onclick = () => dailyMission(el);
+      } });
+  };
+}
+function viewDaily() {
+  app.innerHTML = `<div class="row" style="margin-top:12px"><a class="btn sm" href="#/">🗺️ Map</a></div><div id="dm"></div>`;
+  dailyMission($("#dm"));
+}
+
+/* ---------------- Surah reader (Level 6 Hifz + Level 7 Explorer) ---------------- */
+const surahMem = {};
+const stripTags = s => String(s).replace(/<[^>]*>/g, "");
+function stripBismillah(n, a, text) {
+  text = String(text).replace(/^﻿/, "");
+  if (n !== 1 && n !== 9 && a === 1 && text.startsWith("بِسْمِ")) return text.split(" ").slice(4).join(" ");
+  return text;
+}
+async function getSurah(n) {
+  if (surahMem[n]) return surahMem[n];
+  const key = "qaq_s_" + n;
+  try { const c = JSON.parse(localStorage.getItem(key)); if (c && c.ayahs) return (surahMem[n] = { ...c, source: "saved" }); } catch (e) {}
+  try {
+    const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 10000);
+    const r = await fetch(`https://api.alquran.cloud/v1/surah/${n}/editions/quran-uthmani,en.sahih,en.transliteration`, { signal: ctl.signal });
+    clearTimeout(t);
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const j = await r.json(), [ar, en, tr] = j.data || [];
+    if (!ar || !ar.ayahs) throw new Error("Bad data");
+    const data = { meaning: ar.englishNameTranslation || "", ayahs: ar.ayahs.map((a, i) => ({
+      n: a.numberInSurah, g: a.number, ar: stripBismillah(n, a.numberInSurah, a.text),
+      en: en && en.ayahs[i] ? en.ayahs[i].text : "", tr: tr && tr.ayahs[i] ? stripTags(tr.ayahs[i].text) : "" })) };
+    try { const str = JSON.stringify(data); if (str.length < 400000) localStorage.setItem(key, str); } catch (e) { /* storage full: skip caching */ }
+    return (surahMem[n] = { ...data, source: "online" });
+  } catch (e) {
+    if (OFFLINE_SURAHS[n]) return (surahMem[n] = { meaning: "", source: "offline",
+      ayahs: OFFLINE_SURAHS[n].map((a, i) => ({ n: i + 1, g: globalAyah(n, i + 1), ar: a[0], tr: a[1], en: a[2] })) });
+    throw e;
+  }
+}
+
+function viewSurah(n, from) {
+  if (n < 1 || n > 114) return viewHome();
+  const s = SURAHS[n - 1], starter = STARTER_SURAHS.includes(n);
+  if (from === 6 && starter) markSeen("l6_practiced", n); else markSeen("l7_explored", n);
+  const st = { rep: 1, lr: false, hide: false, data: null };
+  app.innerHTML = `<div class="row" style="margin-top:12px"><a class="btn sm" href="#/level/${from}">◀ Back to Level ${from}</a>
+      ${n > 1 ? `<a class="btn sm" href="#/surah/${n - 1}/${from}">◀ ${n - 1}</a>` : ""}${n < 114 ? `<a class="btn sm" href="#/surah/${n + 1}/${from}">${n + 1} ▶</a>` : ""}</div>
+    <section class="card lvhead" style="background:${LEVELS[from - 1].color}">
+      <div class="big">📖</div><div style="flex:1"><div style="font-weight:800;opacity:.9">SURAH ${n}</div><h1>${s.en}</h1>
+      <div id="smeaning" style="opacity:.95">${s.ayahs} ayahs · Juz ${s.juzFrom}${s.juzTo > s.juzFrom ? "–" + s.juzTo : ""} · ${s.type}</div></div>
+      <div class="ar" style="font-size:2.4rem">${s.ar}</div></section>
+    <div class="card ctrl" style="padding:12px">
+      <div class="row">
+        <button class="btn sm ok" id="playAll">▶️ Play All</button><button class="btn sm" id="stop">⏹ Stop</button>
+        <span class="seg" id="repSeg">${[1, 3, 5].map(r => `<button data-rep="${r}" class="${r === 1 ? "on" : ""}">${r}×</button>`).join("")}</span>
+        <button class="btn sm" id="lr">🗣️ Listen &amp; Repeat: OFF</button>
+        <button class="btn sm" id="hide">🙈 Memory Test: OFF</button>
+        <button class="btn sm" id="puzzle">🧩 Verse Order</button>
+        <button class="btn sm" id="memo"></button>
+        <button class="btn sm" id="ttr">Aa Translit</button><button class="btn sm" id="ten">🌍 Meaning</button>
+      </div></div>
+    <div id="ayahs"><div class="card" style="text-align:center">⏳ Loading Surah ${s.en}…</div></div>`;
+  const memoBtn = () => { const m = hasSeen("mem", n); $("#memo").textContent = m ? "✅ Memorised!" : "⬜ Mark Memorised"; $("#memo").classList.toggle("ok", m); };
+  memoBtn();
+  const toggles = () => { $("#ttr").classList.toggle("on", S().translit); $("#ten").classList.toggle("on", S().translation); };
+  toggles();
+
+  const highlight = idx => { $$(".ayah.now").forEach(a => a.classList.remove("now")); const el = $(`#ay-${idx}`); if (el) { el.classList.add("now"); el.scrollIntoView({ behavior: "smooth", block: "center" }); } };
+  const items = () => st.data.ayahs.map((a, i) => ({ g: a.g, ar: a.ar, i }));
+  const playFrom = list => Player.play(list, { repeat: st.rep, listenRepeat: st.lr, onAyah: it => highlight(it.i), onEnd: () => $$(".ayah.now").forEach(a => a.classList.remove("now")) });
+
+  const renderAyahs = () => {
+    const d = st.data;
+    $("#ayahs").innerHTML = `${d.source === "offline" ? `<p class="pill" style="background:var(--trybg)">📴 Offline copy — connect to the internet for the full Uthmani text &amp; recitation.</p>` : ""}
+      ${n !== 1 && n !== 9 ? `<div class="bism ar">${BISMILLAH}</div>` : ""}
+      ${d.ayahs.map((a, i) => `<div class="ayah ${st.hide ? "blur" : ""}" id="ay-${i}">
+        <div class="row" style="justify-content:space-between"><span class="no">${a.n}</span>
+          <span class="row"><button class="btn sm blue" data-play="${i}">🔊</button>${micBtn(`data-mic="${esc(a.ar)}" data-label="Ayah ${a.n}"`)}</span></div>
+        <div class="txt ar">${esc(a.ar)}</div>
+        ${S().translit && a.tr ? `<div class="tr">${esc(a.tr)}</div>` : ""}${S().translation && a.en ? `<div class="en">${esc(a.en)}</div>` : ""}</div>`).join("")}
+      <div class="row center" style="margin:16px 0">${n < 114 ? `<a class="btn pri" href="#/surah/${n + 1}/${from}">Next Surah ▶</a>` : ""}</div>`;
+    $$("[data-play]").forEach(b => b.onclick = () => { const i = +b.dataset.play; playFrom([items()[i]]); });
+    $$(".ayah .txt").forEach(t => t.onclick = () => t.parentElement.classList.toggle("peek"));
+  };
+  const load = () => getSurah(n).then(d => {
+    st.data = d; if (d.meaning) $("#smeaning").textContent += ` · “${d.meaning}”`; renderAyahs();
+  }).catch(() => {
+    $("#ayahs").innerHTML = `<div class="card" style="text-align:center"><div style="font-size:3rem">📡</div><h2>This Surah needs the internet the first time</h2>
+      <p class="muted">Connect to Wi-Fi and tap Try Again. After that it's saved on this device. The 14 starter Surahs always work offline.</p>
+      <button class="btn pri" id="retry">🔄 Try Again</button></div>`;
+    $("#retry").onclick = load;
+  });
+  load();
+
+  $("#playAll").onclick = () => st.data && playFrom(items());
+  $("#stop").onclick = () => { Player.stop(); $$(".ayah.now").forEach(a => a.classList.remove("now")); };
+  $$("#repSeg button").forEach(b => b.onclick = () => { st.rep = +b.dataset.rep; $$("#repSeg button").forEach(x => x.classList.toggle("on", x === b)); toast(`🔁 Each ayah will play ${st.rep}×`); });
+  $("#lr").onclick = () => { st.lr = !st.lr; $("#lr").textContent = `🗣️ Listen & Repeat: ${st.lr ? "ON" : "OFF"}`; $("#lr").classList.toggle("on", st.lr); };
+  $("#hide").onclick = () => { st.hide = !st.hide; $("#hide").textContent = `🙈 Memory Test: ${st.hide ? "ON" : "OFF"}`; $("#hide").classList.toggle("on", st.hide);
+    $$(".ayah").forEach(a => { a.classList.toggle("blur", st.hide); a.classList.remove("peek"); }); if (st.hide) toast("Tap a hidden ayah to peek 👀"); };
+  $("#memo").onclick = () => { if (hasSeen("mem", n)) unmarkSeen("mem", n); else { markSeen("mem", n); addStars(10); confetti(); Sfx.fanfare(); toast(`📗 ${s.en} memorised — MashaAllah! +10 ⭐`); } memoBtn(); };
+  $("#ttr").onclick = () => { S().translit = !S().translit; Store.save(); toggles(); st.data && renderAyahs(); };
+  $("#ten").onclick = () => { S().translation = !S().translation; Store.save(); toggles(); st.data && renderAyahs(); };
+  $("#puzzle").onclick = () => { if (st.data) versePuzzle(n, st.data.ayahs); else toast("Wait for the Surah to load first ⏳"); };
+}
+
+function versePuzzle(n, ayahs) {
+  const size = Math.min(ayahs.length, 6), start = ayahs.length > size ? Math.floor(Math.random() * (ayahs.length - size + 1)) : 0;
+  const part = ayahs.slice(start, start + size), cards = shuffle(part.map((a, i) => ({ a, i })));
+  let placed = 0, tries = 0;
+  const m = modal(`<h2>🧩 Verse Order Puzzle</h2><p class="muted">Tap the ayahs in order, starting with ayah ${part[0].n}.</p>
+    <div id="pz">${cards.map((c, k) => `<button class="ayah" data-k="${k}" style="width:100%;display:block;cursor:pointer;padding:8px 12px">
+      <div class="ar" style="font-size:1.45rem;line-height:2;text-align:right">${esc(c.a.ar)}</div></button>`).join("")}</div>
+    <div class="feedback" id="pfb"></div><div class="row center"><button class="btn sm" id="phint">💡 Spoken Hint</button><button class="btn sm" data-close>Close</button></div>`);
+  $("#phint", m).onclick = () => { if (placed >= part.length) return; const a = part[placed];
+    const h = a.tr ? `Ayah ${a.n} begins with ${a.tr.split(" ").slice(0, 3).join(" ")}.` : `Look for ayah number ${a.n}. Listen to the Surah again for help.`;
+    Voice.say(h); $("#pfb", m).className = "feedback try"; $("#pfb", m).textContent = "💡 " + h; };
+  $$("[data-k]", m).forEach(b => b.onclick = () => {
+    const c = cards[+b.dataset.k];
+    if (c.a.ar === part[placed].ar) {
+      placed++; Sfx.pop(); b.style.order = placed - 100; b.disabled = true; b.classList.add("now");
+      b.insertAdjacentHTML("afterbegin", `<span class="no" style="float:left">${part[placed - 1].n}</span>`);
+      $("#pz", m).style.display = "flex"; $("#pz", m).style.flexDirection = "column";
+      if (placed === part.length) {
+        Sfx.chime(); confetti(); inc("l6_order"); addStars(tries === 0 ? 3 : 1);
+        $("#pfb", m).className = "feedback good"; $("#pfb", m).textContent = `${pick(PRAISE)} Puzzle solved!`;
+      }
+    } else { tries++; Sfx.soft(); b.classList.add("nope"); setTimeout(() => b.classList.remove("nope"), 400);
+      $("#pfb", m).className = "feedback try"; $("#pfb", m).textContent = TRY_AGAIN; Voice.say("Almost! Give it another try.", true); }
+  });
+}
+
+/* ---------------- Find My Level (6 questions) ---------------- */
+function viewCheck() {
+  const unsure = { html: "🤔 Not sure yet", correct: false };
+  const QS = [
+    { prompt: "Which one is the letter <b>Baa</b>?", say: { t: "بَاء" }, options: [["ب", 1], ["ت", 0], ["ن", 0], ["ي", 0]].map(([c, k]) => ({ html: `<span class="ar">${c}</span>`, correct: !!k })) },
+    { prompt: "Which one says <b>“bi”</b>?", say: { t: "بِ" }, options: [["بَ", 0], ["بِ", 1], ["بُ", 0]].map(([c, k]) => ({ html: `<span class="ar">${c}</span>`, correct: !!k })) },
+    { prompt: "Read this word. What does it say?", ar: "قَلَمٌ", options: [["qalamun", 1], ["kitābun", 0], ["bābun", 0]].map(([c, k]) => ({ html: c, correct: !!k })) },
+    { prompt: "What does this mean?", ar: "الْحَمْدُ لِلَّهِ", options: [["All praise is for Allah", 1], ["Peace be upon you", 0], ["Allah is the Greatest", 0]].map(([c, k]) => ({ html: c, correct: !!k })) },
+    { prompt: "Which letter has a <b>Qalqalah</b> bounce?", options: [["ق", 1], ["س", 0], ["م", 0]].map(([c, k]) => ({ html: `<span class="ar">${c}</span>`, correct: !!k })) },
+    { prompt: "Which ayah comes next?", ar: "قُلْ هُوَ اللَّهُ أَحَدٌ", say: { t: "قُلْ هُوَ اللَّهُ أَحَدٌ" },
+      options: [["اللَّهُ الصَّمَدُ", 1], ["مَلِكِ النَّاسِ", 0], ["مِن شَرِّ مَا خَلَقَ", 0]].map(([c, k]) => ({ html: `<span class="ar" style="font-size:1.6rem">${c}</span>`, correct: !!k })) }
+  ].map(q => ({ ...q, options: [...shuffle(q.options), unsure] }));
+  const results = [];
+  app.innerHTML = `<div class="row" style="margin-top:12px"><a class="btn sm" href="#/">🗺️ Map</a></div>
+    <div class="card"><h2>🧭 Find My Level — Quick Check</h2><p class="muted">6 quick questions. No pressure — just tap what you think! Tap “Not sure yet” any time.</p><div id="q"></div></div>`;
+  Quiz($("#q"), { mode: "placement", next: n => QS[n] || null, counter: n => `Question ${n} of 6`,
+    onAnswer: (q, ok) => results.push(ok),
+    onDone: () => {
+      let streak = 0; while (streak < results.length && results[streak]) streak++;
+      const rec = Math.min(7, streak + 1), L = LEVELS[rec - 1], p = Store.profile;
+      p.recommended = rec; Store.save(); confetti(); Sfx.fanfare();
+      Voice.say(`Great job! We recommend starting at level ${rec}, ${L.title}.`, true);
+      $("#q").innerHTML = `<div style="text-align:center"><div style="font-size:4rem">${L.icon}</div><h2>We recommend Level ${rec}: ${L.title}</h2>
+        <p>You answered ${results.filter(Boolean).length} of 6 correctly. Remember: every level stays open, so you can review or jump ahead any time.</p>
+        <div class="row center"><a class="btn pri" href="#/level/${rec}" id="startRec">🚀 Start Level ${rec}</a>${rec > 1 ? `<a class="btn" href="#/level/1">Start from Level 1</a>` : ""}</div></div>`;
+      $("#startRec").onclick = () => { p.startLevel = rec; Store.save(); };
+    } });
+}
+
+/* ---------------- Badges & stats ---------------- */
+function viewBadges() {
+  const p = Store.profile, mem = Object.keys(p.s.mem || {}).map(Number).sort((a, b) => a - b);
+  app.innerHTML = `<div class="row" style="margin-top:12px"><a class="btn sm" href="#/">🗺️ Map</a></div>
+    <div class="card"><h2>${p.avatar} ${esc(p.name)}'s Trophy Room</h2>
+      <div class="row"><span class="chip">⭐ ${p.stars} stars</span><span class="chip">🔥 ${p.streak}-day streak</span>
+        <span class="chip">🏅 ${p.badges.length}/${BADGES.length} badges</span><span class="chip">📗 ${mem.length} memorised</span>
+        <span class="chip">🎯 Started at Level ${p.startLevel}</span></div>
+      ${mem.length ? `<p><b>Memorised Surahs:</b> ${mem.map(n => `<a href="#/surah/${n}/6">${SURAHS[n - 1].en}</a>`).join(", ")}</p>` : ""}</div>
+    <div class="grid wide">${BADGES.map(b => `<div class="badge ${p.badges.includes(b.id) ? "" : "locked"}"><div class="e">${b.e}</div><b>${b.name}</b>
+      <div class="muted" style="font-size:.85rem">${b.desc}</div></div>`).join("")}</div>
+    <h2>📈 Level progress</h2>${LEVELS.map(L => `<div class="card" style="padding:12px 16px"><div class="row" style="justify-content:space-between">
+      <b>${L.icon} Level ${L.n}: ${L.title}</b><b>${Math.round(levelProgress(L.n) * 100)}%</b></div>${bar(levelProgress(L.n))}</div>`).join("")}`;
+}
+
+/* ---------------- Settings ---------------- */
+function viewSettings() {
+  const seg = (key, opts) => `<span class="seg">${opts.map(([v, l]) => `<button data-set="${key}" data-val="${v}" class="${S()[key] === v ? "on" : ""}">${l}</button>`).join("")}</span>`;
+  const onOff = key => seg(key, [[true, "ON"], [false, "OFF"]]);
+  const ar = Voice.find("ar"), en = Voice.find("en");
+  const SR = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+  app.innerHTML = `<div class="row" style="margin-top:12px"><a class="btn sm" href="#/">🗺️ Map</a></div>
+    <div class="card"><h2>🎨 Display</h2>
+      <div class="switch">Day / Calm Night mode ${seg("theme", [["day", "☀️ Day"], ["night", "🌙 Night"]])}</div>
+      <div class="switch">Transliteration (English letters) ${onOff("translit")}</div>
+      <div class="switch">Translation / meanings ${onOff("translation")}</div></div>
+    <div class="card"><h2>🔊 Voice Support</h2>
+      <div class="switch">Voice Help ${onOff("voiceOn")}</div>
+      <div class="switch">Speech speed ${seg("rate", [["normal", "Normal"], ["slow", "🐢 Slow"]])}</div>
+      <div class="switch">Auto-read hints &amp; praise ${onOff("autoHints")}</div>
+      <p class="muted">Arabic voice: <b>${ar ? esc(ar.name + " (" + ar.lang + ")") : "not found on this device"}</b><br>
+        English voice: <b>${en ? esc(en.name + " (" + en.lang + ")") : "not found"}</b><br>
+        Mic practice: <b>${SR ? "supported ✅" : "not supported in this browser"}</b></p>
+      ${ar ? "" : `<p class="muted">💡 No Arabic voice? Surah recitation still plays from the internet. To add one: Android → Settings › Text-to-speech › install Arabic; iPhone/iPad → Settings › Accessibility › Spoken Content › Voices › Arabic.</p>`}
+      <div class="row"><button class="btn sm blue" data-say="السَّلَامُ عَلَيْكُمْ">🔊 Test Arabic</button>
+        <button class="btn sm blue" id="testEn">🔊 Test English</button></div></div>
+    <div class="card"><h2>👤 Profile &amp; data</h2>
+      <div class="row"><a class="btn sm" href="#/profiles">👨‍👩‍👧 Switch / add child</a><button class="btn sm" id="export">⬇️ Export progress</button>
+        <label class="btn sm" style="cursor:pointer">⬆️ Import<input type="file" id="import" accept="application/json" hidden></label>
+        <button class="btn sm" id="reset" style="color:var(--hl)">♻️ Reset ${esc(Store.profile.name)}'s progress</button>
+        <button class="btn sm" id="clearCache">🧹 Clear saved Surahs</button></div></div>
+    <div class="card"><h2>ℹ️ About</h2><p class="muted">Quran text &amp; translations: AlQuran Cloud API (Uthmani script, Saheeh International). Recitation: Mishary Rashid Alafasy via Islamic Network CDN. Starter Surahs, letters, vowels, words, sentences and Tajweed lessons are built in and work offline. Progress is saved only on this device.</p></div>`;
+  $$("[data-set]").forEach(b => b.onclick = () => {
+    const raw = b.dataset.val, v = raw === "true" ? true : raw === "false" ? false : raw;
+    S()[b.dataset.set] = v; Store.save(); applyTheme(); renderTopbar(); viewSettings();
+  });
+  $("#testEn").onclick = () => Voice.speak("Assalamu alaikum! Let's learn together.", "en");
+  $("#export").onclick = () => {
+    const name = `quran-quest-progress-${todayStr()}.json`;
+    if (window.AndroidFile) { const ok = window.AndroidFile.save(name, JSON.stringify(Store.d, null, 2)); toast(ok ? `✅ Saved to Downloads: ${name}` : "Couldn't save the file on this phone."); return; }
+    const blob = new Blob([JSON.stringify(Store.d, null, 2)], { type: "application/json" }), a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = `quran-quest-progress-${todayStr()}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  };
+  $("#import").onchange = e => {
+    const file = e.target.files[0]; if (!file) return;
+    const r = new FileReader();
+    r.onload = () => { try { const d = JSON.parse(r.result); if (!Array.isArray(d.profiles)) throw 0; d.settings = { ...DEFAULT_SETTINGS, ...d.settings }; if (!d.profiles.some(x => x.id === d.active)) d.active = d.profiles[0] ? d.profiles[0].id : null; Store.d = d; Store.save(); applyTheme(); renderTopbar(); toast("✅ Progress imported!"); location.hash = "#/"; }
+      catch (err) { toast("That file doesn't look like Quran Quest progress."); } };
+    r.readAsText(file);
+  };
+  $("#reset").onclick = () => {
+    const m = modal(`<h2>♻️ Reset progress?</h2><p>This clears ${esc(Store.profile.name)}'s stars, badges and missions. It can't be undone.</p>
+      <div class="row center"><button class="btn" data-close>Keep it</button><button class="btn pri" id="yes">Reset</button></div>`);
+    $("#yes", m).onclick = () => { const p = Store.profile; Object.assign(p, { stars: 0, badges: [], streak: 0, lastDay: null, c: {}, s: {}, currentLevel: p.startLevel }); Store.save(); m.close(); toast("Progress reset. A fresh start! 🌱"); renderTopbar(); };
+  };
+  $("#clearCache").onclick = () => { Object.keys(localStorage).filter(k => k.startsWith("qaq_s_")).forEach(k => localStorage.removeItem(k)); toast("Saved Surahs cleared."); };
+}
+
+/* ---------------- Profiles ---------------- */
+function viewProfiles() {
+  const D = Store.d;
+  let avatar = AVATARS[0];
+  app.innerHTML = `${D.profiles.length ? `<div class="row" style="margin-top:12px"><a class="btn sm" href="#/">🗺️ Map</a></div>` : ""}
+    ${D.profiles.length ? `<h2>👨‍👩‍👧 Who's learning today?</h2><div class="grid cards">${D.profiles.map(p => `<div class="scard" style="${p.id === D.active ? "border-color:var(--pri)" : ""}">
+      <div class="sn" style="font-size:1.6rem">${p.avatar}</div><div style="flex:1"><b>${esc(p.name)}</b>
+      <div class="muted" style="font-size:.85rem">⭐ ${p.stars} · Level ${p.currentLevel} · 🔥 ${p.streak}</div></div>
+      <button class="btn sm pri" data-use="${p.id}">${p.id === D.active ? "Playing" : "Play"}</button><button class="btn sm" data-del="${p.id}" title="Delete">🗑️</button></div>`).join("")}</div>` :
+    `<section class="card hero" style="text-align:center"><div style="font-size:3.5rem">🌙📖🚀</div><h1>Welcome to Quran &amp; Arabic Quest!</h1>
+      <p>Learn Arabic letters, words, Tajweed and all 114 Surahs — one fun mission at a time.</p></section>`}
+    <div class="card"><h2>➕ Add a child</h2>
+      <label class="field">Name<input id="pname" maxlength="20" placeholder="e.g. Yusuf" autocomplete="off"></label>
+      <div class="field">Pick an avatar</div><div class="avatars">${AVATARS.map((a, i) => `<button data-av="${a}" class="${i === 0 ? "on" : ""}">${a}</button>`).join("")}</div>
+      <label class="field">Where to start?<select id="pstart">
+        <option value="1">🌱 Start from zero (Level 1)</option><option value="check">🧭 Take the 6-question Quick Check</option>
+        ${LEVELS.slice(1).map(L => `<option value="${L.n}">Jump to Level ${L.n}: ${L.title}</option>`).join("")}</select></label>
+      <button class="btn pri" id="create" style="width:100%">🚀 Start the Quest</button></div>`;
+  $$("[data-av]").forEach(b => b.onclick = () => { avatar = b.dataset.av; $$("[data-av]").forEach(x => x.classList.toggle("on", x === b)); });
+  $("#create").onclick = () => {
+    const name = $("#pname").value.trim();
+    if (!name) { toast("Type a name first 😊"); $("#pname").focus(); return; }
+    const start = $("#pstart").value, lvl = start === "check" ? 1 : +start;
+    const p = newProfile(name, avatar, lvl); D.profiles.push(p); D.active = p.id; Store.save(); renderTopbar(); Sfx.chime();
+    location.hash = start === "check" ? "#/check" : lvl === 1 ? "#/" : `#/level/${lvl}`;
+  };
+  $$("[data-use]").forEach(b => b.onclick = () => { D.active = b.dataset.use; Store.save(); renderTopbar(); location.hash = "#/"; });
+  $$("[data-del]").forEach(b => b.onclick = () => {
+    const p = D.profiles.find(x => x.id === b.dataset.del);
+    const m = modal(`<h2>Delete ${esc(p.avatar + " " + p.name)}?</h2><p>All of this child's progress will be removed from this device.</p>
+      <div class="row center"><button class="btn" data-close>Cancel</button><button class="btn pri" id="yes">Delete</button></div>`);
+    $("#yes", m).onclick = () => { D.profiles = D.profiles.filter(x => x.id !== p.id); if (D.active === p.id) D.active = D.profiles[0] ? D.profiles[0].id : null; Store.save(); m.close(); renderTopbar(); viewProfiles(); };
+  });
+}
+
+/* ---------------- Boot ---------------- */
+Store.load();
+applyTheme();
+Voice.init();
+renderTopbar();
+window.addEventListener("hashchange", router);
+router();
+/* Offline support for the website version (not needed inside the Android app) */
+if ("serviceWorker" in navigator && location.protocol === "https:" && !window.AndroidTTS) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}
+</script>
+</body>
+</html>

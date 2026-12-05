@@ -1,0 +1,16 @@
+{
+  "name": "Quran & Arabic Quest",
+  "short_name": "Quran Quest",
+  "description": "Learn Arabic letters, words, Tajweed and all 114 Surahs — one fun mission at a time.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fff6e9",
+  "theme_color": "#ff7a45",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
