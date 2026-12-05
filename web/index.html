@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ff7a45">
+<meta name="referrer" content="no-referrer">
 <title>Quran &amp; Arabic Quest</title>
 <meta name="description" content="A fun, self-guided way for children to learn Arabic letters, words, Tajweed and all 114 Surahs.">
 <link rel="manifest" href="manifest.webmanifest">
@@ -317,8 +318,8 @@ const WORDS = [
 
 /* Sentences (Level 4): words in reading order */
 const SENTENCES = [
-  { src: "Daily phrase", words: [["بِسْمِ", "bismi", "In the name of"], ["اللَّهِ", "llāhi", "Allah"]], en: "In the name of Allah." },
-  { src: "Daily phrase", words: [["الْحَمْدُ", "al-ḥamdu", "All praise"], ["لِلَّهِ", "lillāhi", "is for Allah"]], en: "All praise is for Allah." },
+  { src: "Daily phrase · Quran 1:1", ref: [1,1], words: [["بِسْمِ", "bismi", "In the name of"], ["اللَّهِ", "llāhi", "Allah"]], en: "In the name of Allah." },
+  { src: "Daily phrase · Quran 1:2", ref: [1,2], words: [["الْحَمْدُ", "al-ḥamdu", "All praise"], ["لِلَّهِ", "lillāhi", "is for Allah"]], en: "All praise is for Allah." },
   { src: "Daily phrase", words: [["اللَّهُ", "Allāhu", "Allah"], ["أَكْبَرُ", "akbar", "is the Greatest"]], en: "Allah is the Greatest." },
   { src: "Daily phrase", words: [["سُبْحَانَ", "subḥāna", "Glory be to"], ["اللَّهِ", "llāh", "Allah"]], en: "Glory be to Allah." },
   { src: "Greeting", words: [["السَّلَامُ", "as-salāmu", "Peace"], ["عَلَيْكُمْ", "ʿalaykum", "be upon you"]], en: "Peace be upon you." },
@@ -326,10 +327,10 @@ const SENTENCES = [
   { src: "Arabic sentence", words: [["الْبَيْتُ", "al-baytu", "The house"], ["كَبِيرٌ", "kabīrun", "is big"]], en: "The house is big." },
   { src: "Arabic sentence", words: [["أَنَا", "anā", "I"], ["أُحِبُّ", "uḥibbu", "love"], ["اللَّهَ", "Allāha", "Allah"]], en: "I love Allah." },
   { src: "Kalimah", words: [["لَا", "lā", "There is no"], ["إِلَٰهَ", "ilāha", "god"], ["إِلَّا", "illā", "except"], ["اللَّهُ", "Allāh", "Allah"]], en: "There is no god except Allah." },
-  { src: "Quran 20:114", words: [["رَبِّ", "rabbi", "My Lord"], ["زِدْنِي", "zidnī", "increase me"], ["عِلْمًا", "ʿilmā", "in knowledge"]], en: "My Lord, increase me in knowledge." },
-  { src: "Quran 2:153", words: [["إِنَّ", "inna", "Indeed"], ["اللَّهَ", "Allāha", "Allah"], ["مَعَ", "maʿa", "is with"], ["الصَّابِرِينَ", "aṣ-ṣābirīn", "the patient ones"]], en: "Indeed, Allah is with the patient." },
-  { src: "Quran 3:134", words: [["وَاللَّهُ", "wallāhu", "And Allah"], ["يُحِبُّ", "yuḥibbu", "loves"], ["الْمُحْسِنِينَ", "al-muḥsinīn", "those who do good"]], en: "And Allah loves those who do good." },
-  { src: "Quran 2:201", words: [["رَبَّنَا", "rabbanā", "Our Lord"], ["آتِنَا", "ātinā", "give us"], ["فِي", "fī", "in"], ["الدُّنْيَا", "ad-dunyā", "this world"], ["حَسَنَةً", "ḥasanah", "good"]], en: "Our Lord, give us good in this world." }
+  { src: "Quran 20:114", ref: [20,114], words: [["رَبِّ", "rabbi", "My Lord"], ["زِدْنِي", "zidnī", "increase me"], ["عِلْمًا", "ʿilmā", "in knowledge"]], en: "My Lord, increase me in knowledge." },
+  { src: "Quran 2:153", ref: [2,153], words: [["إِنَّ", "inna", "Indeed"], ["اللَّهَ", "Allāha", "Allah"], ["مَعَ", "maʿa", "is with"], ["الصَّابِرِينَ", "aṣ-ṣābirīn", "the patient ones"]], en: "Indeed, Allah is with the patient." },
+  { src: "Quran 3:134", ref: [3,134], words: [["وَاللَّهُ", "wallāhu", "And Allah"], ["يُحِبُّ", "yuḥibbu", "loves"], ["الْمُحْسِنِينَ", "al-muḥsinīn", "those who do good"]], en: "And Allah loves those who do good." },
+  { src: "Quran 2:201", ref: [2,201], words: [["رَبَّنَا", "rabbanā", "Our Lord"], ["آتِنَا", "ātinā", "give us"], ["فِي", "fī", "in"], ["الدُّنْيَا", "ad-dunyā", "this world"], ["حَسَنَةً", "ḥasanah", "good"]], en: "Our Lord, give us good in this world." }
 ].map((s, i) => ({ ...s, i, ar: s.words.map(w => w[0]).join(" ") }));
 
 /* Tajweed rules (Level 5). Example parts: [before, highlighted, after] */
@@ -338,19 +339,19 @@ const TAJWEED = [
     kid: "A gentle BOUNCE! When ق ط ب ج د have a Sukoon (or you stop on them), let the sound bounce a little — like a ball tapping the floor.",
     letters: "ق ط ب ج د", tip: "Remember the phrase قُطْبُ جَدٍّ (Qutbu Jad).",
     ex: [
-      { p: ["لَمْ يَلِ", "دْ", ""], tr: "lam yalid", note: "Bounce on the د" },
-      { p: ["أَلَمْ يَ", "جْ", "عَلْ"], tr: "alam yajʿal", note: "Bounce on the ج" },
-      { p: ["أَ", "طْ", "عَمَهُمْ"], tr: "aṭʿamahum", note: "Bounce on the ط" },
-      { p: ["قُلْ أَعُوذُ بِرَبِّ الْفَلَ", "قْ", ""], tr: "rabbil-falaq (stopping)", note: "Strong bounce when you stop" }
+      { p: ["لَمْ يَلِ", "دْ", ""], r: [112,3], tr: "lam yalid", note: "Bounce on the د" },
+      { p: ["أَلَمْ يَ", "جْ", "عَلْ"], r: [105,2], tr: "alam yajʿal", note: "Bounce on the ج" },
+      { p: ["أَ", "طْ", "عَمَهُمْ"], r: [106,4], tr: "aṭʿamahum", note: "Bounce on the ط" },
+      { p: ["قُلْ أَعُوذُ بِرَبِّ الْفَلَ", "قْ", ""], r: [113,1], tr: "rabbil-falaq (stopping)", note: "Strong bounce when you stop" }
     ] },
   { id: "ghunnah", name: "Ghunnah", emoji: "🐝", color: "#8338ec",
     kid: "A 2-beat HUM through your nose — like a buzzing bee 🐝. It happens on نّ and مّ (Noon and Meem with Shaddah).",
     letters: "نّ  مّ", tip: "Hold your nose gently: if the sound stops, you're doing Ghunnah!",
     ex: [
-      { p: ["إِ", "نَّ", ""], tr: "inna", note: "Hum 2 beats on نّ" },
-      { p: ["ثُ", "مَّ", ""], tr: "thumma", note: "Hum 2 beats on مّ" },
-      { p: ["مِنَ الْجِ", "نَّ", "ةِ وَالنَّاسِ"], tr: "minal-jinnati", note: "Hum on نّ" },
-      { p: ["إِ", "نَّ", "ا أَعْطَيْنَاكَ"], tr: "innā aʿṭaynāka", note: "Hum on نّ" }
+      { p: ["إِ", "نَّ", ""], r: [103,2], tr: "inna", note: "Hum 2 beats on نّ" },
+      { p: ["ثُ", "مَّ", ""], r: [102,4], tr: "thumma", note: "Hum 2 beats on مّ" },
+      { p: ["مِنَ الْجِ", "نَّ", "ةِ وَالنَّاسِ"], r: [114,6], tr: "minal-jinnati", note: "Hum on نّ" },
+      { p: ["إِ", "نَّ", "ا أَعْطَيْنَاكَ"], r: [108,1], tr: "innā aʿṭaynāka", note: "Hum on نّ" }
     ] },
   { id: "madd", name: "Madd", emoji: "🎈", color: "#3a86ff",
     kid: "STRETCH the sound like a balloon! Alif (ا), Waaw (و) and Yaa (ي) after the right vowel stretch for 2 counts. With a Hamzah (ء) after them, stretch longer: 4–5 counts.",
@@ -358,41 +359,41 @@ const TAJWEED = [
     ex: [
       { p: ["", "قَا", "لَ"], tr: "qāla", note: "Natural Madd: 2 counts" },
       { p: ["يَ", "قُو", "لُ"], tr: "yaqūlu", note: "Natural Madd: 2 counts" },
-      { p: ["الرَّ", "حِي", "مِ"], tr: "ar-raḥīm", note: "Natural Madd: 2 counts" },
-      { p: ["إِذَا ", "جَاءَ", ""], tr: "idhā jā'a", note: "Connected Madd: 4–5 counts" }
+      { p: ["الرَّ", "حِي", "مِ"], r: [1,3], tr: "ar-raḥīm", note: "Natural Madd: 2 counts" },
+      { p: ["إِذَا ", "جَاءَ", ""], r: [110,1], tr: "idhā jā'a", note: "Connected Madd: 4–5 counts" }
     ] },
   { id: "laam", name: "Heavy & Light Laam", emoji: "🏋️", color: "#14b8a6",
     kid: "The Laam in the word اللَّه changes! After a Fatha or Damma it's HEAVY (full mouth: “Allaah”). After a Kasra it's LIGHT (thin: “lillaah”).",
     letters: "اللَّه", tip: "Heavy after a / u. Light after i.",
     ex: [
-      { p: ["قُلْ هُوَ ", "اللَّهُ", " أَحَدٌ"], tr: "huwallāhu", note: "Heavy — after Fatha" },
-      { p: ["نَصْرُ ", "اللَّهِ", ""], tr: "naṣrullāhi", note: "Heavy — after Damma" },
-      { p: ["بِسْمِ ", "اللَّهِ", ""], tr: "bismillāhi", note: "Light — after Kasra" },
-      { p: ["الْحَمْدُ ", "لِلَّهِ", ""], tr: "lillāhi", note: "Light — after Kasra" }
+      { p: ["قُلْ هُوَ ", "اللَّهُ", " أَحَدٌ"], r: [112,1], tr: "huwallāhu", note: "Heavy — after Fatha" },
+      { p: ["نَصْرُ ", "اللَّهِ", ""], r: [110,1], tr: "naṣrullāhi", note: "Heavy — after Damma" },
+      { p: ["بِسْمِ ", "اللَّهِ", ""], r: [1,1], tr: "bismillāhi", note: "Light — after Kasra" },
+      { p: ["الْحَمْدُ ", "لِلَّهِ", ""], r: [1,2], tr: "lillāhi", note: "Light — after Kasra" }
     ] },
   { id: "ikhfa", name: "Ikhfa (Hide)", emoji: "🙈", color: "#e0a100",
     kid: "HIDE the Noon! When نْ or Tanween comes before one of 15 letters, don't say a clear “n” — hide it softly in your nose for 2 beats.",
     letters: "ت ث ج د ذ ز س ش ص ض ط ظ ف ق ك", tip: "Ikhfa is the biggest group: 15 letters!",
     ex: [
-      { p: ["مِ", "نْ شَ", "رِّ"], tr: "min sharri", note: "نْ before ش — hide it" },
-      { p: ["وَلَا أَ", "نْتُ", "مْ"], tr: "wa lā antum", note: "نْ before ت — hide it" },
-      { p: ["بِحِجَارَةٍ مِّ", "نْ سِ", "جِّيلٍ"], tr: "min sijjīl", note: "نْ before س — hide it" }
+      { p: ["مِ", "نْ شَ", "رِّ"], r: [113,2], tr: "min sharri", note: "نْ before ش — hide it" },
+      { p: ["وَلَا أَ", "نْتُ", "مْ"], r: [109,3], tr: "wa lā antum", note: "نْ before ت — hide it" },
+      { p: ["بِحِجَارَةٍ مِّ", "نْ سِ", "جِّيلٍ"], r: [105,4], tr: "min sijjīl", note: "نْ before س — hide it" }
     ] },
   { id: "idgham", name: "Idgham (Merge)", emoji: "🤝", color: "#22a86a",
     kid: "MERGE! When نْ or Tanween comes before ي ر م ل و ن, the Noon disappears into the next letter. With ي ن م و you hum (Ghunnah); with ل ر there's no hum.",
     letters: "ي ر م ل و ن", tip: "Remember the word يَرْمَلُون (Yarmaloon).",
     ex: [
-      { p: ["حَبْلٌ ", "مِّن مَّ", "سَدٍ"], tr: "ḥablum mim masad", note: "Merge into م — with hum" },
-      { p: ["وَيْ", "لٌ لِّ", "كُلِّ"], tr: "waylul-likulli", note: "Merge into ل — no hum" },
-      { p: ["هُمَزَ", "ةٍ لُّ", "مَزَةٍ"], tr: "humazatil-lumazah", note: "Merge into ل — no hum" }
+      { p: ["حَبْلٌ ", "مِّن مَّ", "سَدٍ"], r: [111,5], tr: "ḥablum mim masad", note: "Merge into م — with hum" },
+      { p: ["وَيْ", "لٌ لِّ", "كُلِّ"], r: [104,1], tr: "waylul-likulli", note: "Merge into ل — no hum" },
+      { p: ["هُمَزَ", "ةٍ لُّ", "مَزَةٍ"], r: [104,1], tr: "humazatil-lumazah", note: "Merge into ل — no hum" }
     ] },
   { id: "iqlab", name: "Iqlab (Swap)", emoji: "🔄", color: "#ff4f8b",
     kid: "SWAP! When نْ or Tanween comes before ب, the “n” turns into a soft “m” sound with a 2-beat hum. Many Mushafs show a tiny Meem (ۢ) as a clue.",
     letters: "ب", tip: "Only ONE letter for Iqlab: ب.",
     ex: [
-      { p: ["لَيُ", "نبَ", "ذَنَّ"], tr: "layumbadhanna", note: "ن before ب sounds like م" },
+      { p: ["لَيُ", "نبَ", "ذَنَّ"], r: [104,4], tr: "layumbadhanna", note: "ن before ب sounds like م" },
       { p: ["مِ", "نْ بَ", "عْدِ"], tr: "mim baʿdi", note: "ن before ب sounds like م" },
-      { p: ["سَمِي", "عٌ بَ", "صِيرٌ"], tr: "samīʿum baṣīr", note: "Tanween before ب sounds like م" }
+      { p: ["سَمِي", "عٌ بَ", "صِيرٌ"], r: [58,1], tr: "samīʿum baṣīr", note: "Tanween before ب sounds like م" }
     ] }
 ];
 
@@ -583,7 +584,7 @@ const sample = (a, n, not) => shuffle(a.filter(x => x !== not)).slice(0, n);
 const todayStr = (d = new Date()) => d.toISOString().slice(0, 10);
 
 /* ---------------- Storage & profiles ---------------- */
-const DEFAULT_SETTINGS = { theme: "day", translit: true, translation: true, voiceOn: true, rate: "normal", autoHints: false };
+const DEFAULT_SETTINGS = { theme: "day", translit: true, translation: true, voiceOn: true, rate: "normal", autoHints: false, voiceSource: "online" };
 const Store = {
   KEY: "qaq_store_v1",
   d: null,
@@ -668,42 +669,75 @@ const Voice = {
     return L.find(v => /^en[-_]GB/i.test(v.lang)) || L.find(v => /^en/i.test(v.lang));
   },
   hasArabic() { return !!this.find("ar"); },
-  /* speak(): returns true if speech started. quiet=true suppresses "voice off" toasts (used for automatic speech). */
+  audio: new Audio(), token: 0,
+  /* speak(): plays Arabic/English speech. Uses the ONLINE voice first (works on every
+     device), then the device's own voice, then a gentle chime. quiet=true hides messages. */
   speak(text, lang = "ar", quiet = false) {
     const S = Store.settings;
     if (!S.voiceOn) { if (!quiet) toast("🔇 Voice Help is off — turn it on in ⚙️ Settings."); return false; }
+    this.stop();
+    const online = navigator.onLine !== false;
+    if (S.voiceSource !== "device" && online) { this.online(text, lang, quiet); return true; }
+    if (this.device(text, lang)) return true;
+    if (online) { this.online(text, lang, quiet); return true; }
+    this.fail(lang, quiet); return false;
+  },
+  /* Online voice: Google Translate speech (natural Arabic), streamed as MP3. */
+  online(text, lang, quiet) {
+    const my = ++this.token, a = this.audio;
+    let handled = false;
+    const fallback = () => {
+      if (handled || my !== this.token) return; handled = true;
+      if (!this.device(text, lang)) this.fail(lang, quiet, true);
+    };
+    a.onerror = fallback;
+    a.src = "https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=" + (lang === "ar" ? "ar" : "en") +
+      "&q=" + encodeURIComponent(String(text).slice(0, 190));
+    a.playbackRate = Store.settings.rate === "slow" ? 0.75 : 1;
+    try { a.preservesPitch = true; } catch (e) {}
+    a.play().catch(err => { if (err && err.name === "AbortError") return; fallback(); });
+  },
+  /* The device's built-in voice (Android app bridge or browser speechSynthesis). */
+  device(text, lang) {
+    const slow = Store.settings.rate === "slow";
     if (this.native) {
-      if (lang === "ar" && !this.find("ar")) {
-        Sfx.ding();
-        if (!quiet && !this.warned) { toast("No Arabic voice on this phone. Install it: Settings › Text-to-speech › Google › Install voice data › Arabic."); this.warned = true; }
-        return false;
-      }
-      const slow = S.rate === "slow";
+      if (lang === "ar" && !this.find("ar")) return false;
       this.native.speak(String(text), lang === "ar" ? "ar" : "en", lang === "ar" ? (slow ? 0.55 : 0.85) : (slow ? 0.75 : 1));
       return true;
     }
-    if (!("speechSynthesis" in window)) { Sfx.ding(); if (!quiet) toast("This device can't speak yet — read along with the words!"); return false; }
+    if (!("speechSynthesis" in window)) return false;
     const v = this.find(lang);
-    if (lang === "ar" && !v) {
-      Sfx.ding();
-      if (!quiet && !this.warned) { toast("No Arabic voice on this device. Surah recitations still work online — or add an Arabic voice in your device's speech settings."); this.warned = true; }
-      return false;
-    }
+    if (lang === "ar" && !v) return false;
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
     if (v) { u.voice = v; u.lang = v.lang; } else u.lang = lang === "ar" ? "ar-SA" : "en-GB";
-    const slow = S.rate === "slow";
     u.rate = lang === "ar" ? (slow ? 0.5 : 0.8) : (slow ? 0.75 : 0.98);
     u.pitch = lang === "ar" ? 1 : 1.12;
     speechSynthesis.speak(u);
     return true;
+  },
+  fail(lang, quiet, triedOnline) {
+    Sfx.ding();
+    if (quiet || this.warned) return;
+    this.warned = true;
+    toast(triedOnline ? "🔇 Couldn't play the voice. Check your internet connection and tap 🔊 again."
+      : "📡 No internet and no Arabic voice on this device. Connect to the internet to hear the voice.", 4500);
+  },
+  /* Real Quran recitation (Sheikh Mishary Alafasy) for a global ayah number. */
+  ayah(g, text = "") {
+    if (!Store.settings.voiceOn) { toast("🔇 Voice Help is off — turn it on in ⚙️ Settings."); return; }
+    Player.play([{ g, ar: text }], { repeat: 1 });
   },
   /* English spoken hint. auto=true only speaks when "Auto-Read Hints" is ON. */
   say(text, auto = false) {
     if (auto && (!Store.settings.autoHints || !Store.settings.voiceOn)) return;
     this.speak(text, "en", auto);
   },
-  stop() { if (this.native) { try { this.native.stop(); } catch (e) {} return; } if ("speechSynthesis" in window) speechSynthesis.cancel(); }
+  stop() {
+    this.token++; try { this.audio.pause(); } catch (e) {}
+    if (this.native) { try { this.native.stop(); } catch (e) {} return; }
+    if ("speechSynthesis" in window) speechSynthesis.cancel();
+  }
 };
 
 /* ---------------- Sound effects (Web Audio API) ---------------- */
@@ -753,7 +787,7 @@ const Player = {
     a.onerror = () => {
       if (!this.active) return;
       // Offline / blocked: fall back to device Arabic voice, otherwise a gentle chime.
-      const spoken = Voice.speak(it.ar, "ar", true);
+      const spoken = it.ar ? Voice.device(it.ar, "ar") : false;
       if (!spoken) { Sfx.ding(); toast("📡 Recitation audio needs internet. Read along with the text for now!"); this.stop(); this.opts.onEnd && this.opts.onEnd(); return; }
       this.timer = setTimeout(() => this.next(), 2500 + it.ar.length * 90);
     };
@@ -859,7 +893,7 @@ function bar(p) { return `<div class="bar"><i style="width:${Math.round(p * 100)
 /* Delegated click handlers for data-say / data-mic attributes */
 document.addEventListener("click", e => {
   const s = e.target.closest("[data-say]");
-  if (s) { Player.stop(); Voice.speak(s.dataset.say, s.dataset.lang || "ar"); return; }
+  if (s) { Player.stop(); if (s.dataset.g) Voice.ayah(+s.dataset.g, s.dataset.say); else Voice.speak(s.dataset.say, s.dataset.lang || "ar"); return; }
   const m = e.target.closest("[data-mic]");
   if (m) practiceSpeaking(m.dataset.mic, m.dataset.label || "");
 });
@@ -884,10 +918,11 @@ function Quiz(root, opts) {
       </div>
       <div class="opts">${q.options.map((o, i) => `<button class="opt" data-i="${i}">${o.html}</button>`).join("")}</div>
       <div class="feedback" aria-live="polite"></div></div>`;
-    $("[data-act=say]", root) && ($("[data-act=say]", root).onclick = () => Voice.speak(q.say.t, q.say.l || "ar"));
+    const sayIt = quiet => q.say.g ? (quiet ? null : Voice.ayah(q.say.g, q.say.t)) : Voice.speak(q.say.t, q.say.l || "ar", quiet);
+    $("[data-act=say]", root) && ($("[data-act=say]", root).onclick = () => sayIt(false));
     $("[data-act=hint]", root) && ($("[data-act=hint]", root).onclick = () => { Voice.say(q.hint); fb("try", "💡 " + q.hint); });
     $$(".opt", root).forEach(b => b.onclick = () => answer(+b.dataset.i, b));
-    if (q.say && q.autoSay) setTimeout(() => Voice.speak(q.say.t, q.say.l || "ar", true), 300);
+    if (q.say && q.autoSay) setTimeout(() => sayIt(true), 300);
   }
   function fb(cls, text) { const f = $(".feedback", root); f.className = "feedback " + cls; f.textContent = text; }
   function answer(i, btn) {
@@ -952,12 +987,12 @@ const Gen = {
   },
   sentenceMeaning() {
     const S = pick(SENTENCES), opts = shuffle([S, ...sample(SENTENCES, 3, S)]);
-    return { prompt: "What does this mean?", ar: S.ar, say: { t: S.ar }, hint: S.words.map(w => `${w[1]} means ${w[2]}`).join(", "),
+    return { prompt: "What does this mean?", ar: S.ar, say: { t: S.ar, g: S.ref ? globalAyah(S.ref[0], S.ref[1]) : 0 }, hint: S.words.map(w => `${w[1]} means ${w[2]}`).join(", "),
       options: opts.map(o => ({ html: o.en, correct: o === S })) };
   },
   tajweed() {
     const R = pick(TAJWEED), ex = pick(R.ex), opts = shuffle([R, ...sample(TAJWEED, 3, R)]);
-    return { prompt: "Which Tajweed rule is on the <span style='color:var(--hl)'>red</span> part?", ar: tjHTML(ex.p), say: { t: ex.p.join("") },
+    return { prompt: "Which Tajweed rule is on the <span style='color:var(--hl)'>red</span> part?", ar: tjHTML(ex.p), say: { t: ex.p.join(""), g: ex.r ? globalAyah(ex.r[0], ex.r[1]) : 0 },
       sub: Store.settings.translit ? `<i>${ex.tr}</i>` : "", hint: ex.note + ".",
       options: opts.map(o => ({ html: `${o.emoji} ${o.name}`, correct: o === R })) };
   },
@@ -969,7 +1004,7 @@ const Gen = {
   nextAyah() {
     const n = pick(STARTER_SURAHS.filter(s => s !== 109 && OFFLINE_SURAHS[s].length >= 4)), A = OFFLINE_SURAHS[n], i = Math.floor(Math.random() * (A.length - 1));
     const right = A[i + 1], pool = shuffle(A.filter((x, k) => k !== i + 1 && k !== i && x[0] !== right[0])).slice(0, 2);
-    return { prompt: `Surah ${SURAHS[n - 1].en}: which ayah comes next?`, ar: A[i][0], say: { t: A[i][0] },
+    return { prompt: `Surah ${SURAHS[n - 1].en}: which ayah comes next?`, ar: A[i][0], say: { t: A[i][0], g: globalAyah(n, i + 1) },
       hint: `The next ayah begins with ${right[1].split(" ").slice(0, 2).join(" ")}…`,
       options: shuffle([right, ...pool]).map(o => ({ html: `<span class="ar" style="font-size:1.5rem">${o[0]}</span>`, correct: o === right })) };
   }
@@ -1239,7 +1274,10 @@ LEVEL_VIEWS[4] = (tab, el) => {
         <span class="pill">${cur + 1} / ${SENTENCES.length}</span></div>
       <p class="ar" style="font-size:2.7rem;text-align:center;margin:10px 0">${s.ar}</p>
       ${S().translation ? `<p style="text-align:center;font-weight:800">“${s.en}”</p>` : ""}
-      <div class="row center">${listenBtn(`data-say="${esc(s.ar)}"`)} ${micBtn(`data-mic="${esc(s.ar)}" data-label="${esc(s.en)}"`)}</div>
+      <div class="row center">${listenBtn(`data-say="${esc(s.ar)}"`)}
+        ${s.ref ? listenBtn(`data-say="${esc(s.ar)}" data-g="${globalAyah(s.ref[0], s.ref[1])}"`, `📖 Quran recitation (${s.ref[0]}:${s.ref[1]})`) : ""}
+        ${micBtn(`data-mic="${esc(s.ar)}" data-label="${esc(s.en)}"`)}</div>
+      ${s.ref ? `<p class="muted" style="text-align:center;font-size:.9rem">📖 plays the full ayah recited by Sheikh Mishary Alafasy.</p>` : ""}
       <h3>🔎 Word by word <span class="muted" style="font-size:.9rem">(tap a word to hear it)</span></h3>
       <div class="row center" style="direction:rtl">${s.words.map(w => `<button class="chipword" data-say="${esc(w[0])}"><div class="ar">${w[0]}</div>
         ${S().translit ? `<div class="tr">${w[1]}</div>` : ""}${S().translation ? `<div class="en">${w[2]}</div>` : ""}</button>`).join("")}</div>
@@ -1304,10 +1342,11 @@ LEVEL_VIEWS[5] = (tab, el) => {
       <div class="card" style="border-color:${R.color}"><h2>${R.emoji} ${R.name}</h2><p style="font-size:1.08rem">${R.kid}</p>
         <div class="row"><span class="pill">Letters</span><span class="ar" style="font-size:2rem">${R.letters}</span></div>
         <p>💡 <b>Tip:</b> ${R.tip}</p>
-        <h3>Examples <span class="muted" style="font-size:.9rem">(the rule is <span class="tj">red</span>)</span></h3>
+        <h3>Examples <span class="muted" style="font-size:.9rem">(the rule is <span class="tj">red</span>; 📖 = hear the full ayah from the Quran)</span></h3>
         ${R.ex.map(x => `<div class="exrow"><span class="ar">${tjHTML(x.p)}</span>
           <span style="flex:1;min-width:150px">${S().translit ? `<i>${x.tr}</i> — ` : ""}${x.note}</span>
-          <span class="row">${listenBtn(`data-say="${esc(x.p.join(""))}"`, "🔊")} ${micBtn(`data-mic="${esc(x.p.join(""))}" data-label="${esc(x.tr)}"`)}</span></div>`).join("")}
+          <span class="row">${listenBtn(`data-say="${esc(x.p.join(""))}"`, "🔊")}
+            ${x.r ? listenBtn(`data-say="${esc(x.p.join(""))}" data-g="${globalAyah(x.r[0], x.r[1])}"`, `📖 ${x.r[0]}:${x.r[1]}`) : ""} ${micBtn(`data-mic="${esc(x.p.join(""))}" data-label="${esc(x.tr)}"`)}</span></div>`).join("")}
       </div>
       <div class="row center"><a class="btn pri" href="#/level/5/quiz">🔍 Play Spot the Tajweed Rule</a></div>`;
     $$("[data-r]", el).forEach(b => b.onclick = () => { cur = +b.dataset.r; draw(); });
@@ -1598,13 +1637,16 @@ function viewSettings() {
       <div class="switch">Translation / meanings ${onOff("translation")}</div></div>
     <div class="card"><h2>🔊 Voice Support</h2>
       <div class="switch">Voice Help ${onOff("voiceOn")}</div>
+      <div class="switch">Voice source ${seg("voiceSource", [["online", "🌐 Online (best)"], ["device", "📱 Device"]])}</div>
       <div class="switch">Speech speed ${seg("rate", [["normal", "Normal"], ["slow", "🐢 Slow"]])}</div>
       <div class="switch">Auto-read hints &amp; praise ${onOff("autoHints")}</div>
-      <p class="muted">Arabic voice: <b>${ar ? esc(ar.name + " (" + ar.lang + ")") : "not found on this device"}</b><br>
+      <p class="muted">🌐 <b>Online voice</b> works on every phone and computer with internet. Quran ayahs always use the real recitation of Sheikh Mishary Alafasy.<br>
+        📱 Device Arabic voice: <b>${ar ? esc(ar.name + " (" + ar.lang + ")") : "not found (that's okay — the online voice is used)"}</b><br>
         English voice: <b>${en ? esc(en.name + " (" + en.lang + ")") : "not found"}</b><br>
         Mic practice: <b>${SR ? "supported ✅" : "not supported in this browser"}</b></p>
-      ${ar ? "" : `<p class="muted">💡 No Arabic voice? Surah recitation still plays from the internet. To add one: Android → Settings › Text-to-speech › install Arabic; iPhone/iPad → Settings › Accessibility › Spoken Content › Voices › Arabic.</p>`}
+      ${ar ? "" : `<p class="muted">💡 For offline Arabic speech, add a device voice: Android → Settings › Text-to-speech › install Arabic; iPhone/iPad → Settings › Accessibility › Spoken Content › Voices › Arabic.</p>`}
       <div class="row"><button class="btn sm blue" data-say="السَّلَامُ عَلَيْكُمْ">🔊 Test Arabic</button>
+        <button class="btn sm blue" data-say="الْحَمْدُ لِلَّهِ" data-g="2">📖 Test Quran recitation</button>
         <button class="btn sm blue" id="testEn">🔊 Test English</button></div></div>
     <div class="card"><h2>👤 Profile &amp; data</h2>
       <div class="row"><a class="btn sm" href="#/profiles">👨‍👩‍👧 Switch / add child</a><button class="btn sm" id="export">⬇️ Export progress</button>
